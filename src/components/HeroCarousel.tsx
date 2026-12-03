@@ -134,16 +134,16 @@ export default function HeroCarousel({
           </div>
 
           {/* Action CTAs */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-8">
+          <div className="grid grid-cols-2 sm:flex sm:flex-row sm:items-center gap-2.5 sm:gap-4 mb-6 sm:mb-8">
             <button
               type="button"
               onClick={onOrderOnline}
-              className="btn-editorial-primary justify-center"
+              className="btn-editorial-primary justify-center w-full sm:w-auto"
             >
               <span>Order Online</span>
               <svg
-                width="15"
-                height="15"
+                width="14"
+                height="14"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -155,42 +155,42 @@ export default function HeroCarousel({
               </svg>
             </button>
             <a
-              href="#menu-section"
+              href="/menu"
               onClick={(e) => {
                 e.preventDefault();
                 onExploreMenu();
               }}
-              className="btn-editorial-secondary justify-center"
+              className="btn-editorial-secondary justify-center w-full sm:w-auto"
             >
               <span>Explore Menu</span>
             </a>
           </div>
 
           {/* Metrics Summary */}
-          <div className="flex items-center justify-between sm:justify-start gap-4 sm:gap-6 pt-6 border-t border-[rgba(169,116,28,0.12)]">
-            <div className="flex flex-col">
-              <strong className="font-serif text-[1.45rem] font-extrabold text-[#9A6B14] leading-none">
+          <div className="flex items-center justify-between sm:justify-start gap-3 sm:gap-6 pt-4 sm:pt-6 border-t border-[rgba(169,116,28,0.12)]">
+            <div className="flex flex-col items-center sm:items-start">
+              <strong className="font-serif text-lg sm:text-[1.45rem] font-extrabold text-[#9A6B14] leading-none">
                 {totalItemCount}+
               </strong>
-              <span className="text-[0.72rem] font-bold uppercase tracking-[0.06em] text-[#9A6B14] mt-1">
+              <span className="text-[10px] sm:text-[0.72rem] font-bold uppercase tracking-[0.06em] text-[#9A6B14] mt-1">
                 Menu items
               </span>
             </div>
             <div className="w-[1px] h-7 bg-[rgba(169,116,28,0.12)]" />
-            <div className="flex flex-col">
-              <strong className="font-serif text-[1.45rem] font-extrabold text-[#9A6B14] leading-none">
+            <div className="flex flex-col items-center sm:items-start">
+              <strong className="font-serif text-lg sm:text-[1.45rem] font-extrabold text-[#9A6B14] leading-none">
                 14
               </strong>
-              <span className="text-[0.72rem] font-bold uppercase tracking-[0.06em] text-[#9A6B14] mt-1">
+              <span className="text-[10px] sm:text-[0.72rem] font-bold uppercase tracking-[0.06em] text-[#9A6B14] mt-1">
                 Categories
               </span>
             </div>
             <div className="w-[1px] h-7 bg-[rgba(169,116,28,0.12)]" />
-            <div className="flex flex-col">
-              <strong className="font-serif text-[1.45rem] font-extrabold text-[#9A6B14] leading-none">
+            <div className="flex flex-col items-center sm:items-start">
+              <strong className="font-serif text-lg sm:text-[1.45rem] font-extrabold text-[#9A6B14] leading-none">
                 100%
               </strong>
-              <span className="text-[0.72rem] font-bold uppercase tracking-[0.06em] text-[#9A6B14] mt-1">
+              <span className="text-[10px] sm:text-[0.72rem] font-bold uppercase tracking-[0.06em] text-[#9A6B14] mt-1">
                 Made fresh
               </span>
             </div>
@@ -206,7 +206,6 @@ export default function HeroCarousel({
             >
               {SLIDES.map((s) => (
                 <div key={s.word} className="hero-slide">
-                  <img className="hs-bg" src={s.image} alt="" aria-hidden="true" />
                   <img className="hs-fg" src={s.image} alt={s.alt} />
                 </div>
               ))}

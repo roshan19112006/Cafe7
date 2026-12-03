@@ -233,6 +233,27 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
             type="button"
             onClick={() => {
               setIsNavOpen(false);
+              setIsMenuCardOpen(true);
+            }}
+            className="cx-links-item w-full text-left sm:hidden"
+          >
+            <span>Official Menu Card</span>
+          </button>
+
+          <a
+            href="https://wa.me/917200699989"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setIsNavOpen(false)}
+            className="cx-links-item sm:hidden"
+          >
+            <span>WhatsApp Us</span>
+          </a>
+
+          <button
+            type="button"
+            onClick={() => {
+              setIsNavOpen(false);
               setIsAdminOpen(true);
             }}
             className="cx-links-item w-full text-left border-t border-[rgba(216,168,88,0.25)] mt-1 pt-3"
@@ -313,19 +334,19 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
       </main>
 
       {/* Global Editorial Footer */}
-      <footer className="bg-[#FBF6EA] text-[#9A6B14] border-t border-[rgba(169,116,28,0.2)] px-5 sm:px-12 pt-16 pb-10 mt-auto">
+      <footer className="bg-[#FBF6EA] text-[#9A6B14] border-t border-[rgba(169,116,28,0.2)] px-4 sm:px-12 pt-10 sm:pt-16 pb-8 sm:pb-10 mt-auto">
         <div className="max-w-[1440px] mx-auto">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr] gap-10 pb-14 border-b border-[rgba(169,116,28,0.18)]">
-            <div className="sm:col-span-2 lg:col-span-1">
+          <div className="grid grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr] gap-7 sm:gap-10 pb-10 sm:pb-14 border-b border-[rgba(169,116,28,0.18)]">
+            <div className="col-span-2 lg:col-span-1">
               <img
                 src="/images/cafe7-logo-main.webp"
                 alt="Café 7"
-                className="cx-footer-logo mb-5"
+                className="cx-footer-logo mb-4 sm:mb-5"
               />
-              <div className="font-serif text-[1.15rem] text-[#9A6B14] leading-[1.6] mb-4">
+              <div className="font-serif text-base sm:text-[1.15rem] text-[#9A6B14] leading-[1.55] mb-3 sm:mb-4">
                 &ldquo;Crafted with Integrity. Served with Care.&rdquo;
               </div>
-              <p className="text-[#9A6B14] text-[0.925rem] leading-[1.8] mb-6 max-w-[340px]">
+              <p className="text-[#9A6B14] text-sm sm:text-[0.925rem] leading-[1.7] mb-5 max-w-[340px]">
                 Your neighborhood gourmet café in Valasaravakkam, Chennai. Freshly crafted brioche burgers, loaded fries, and signature coffees.
               </p>
               <div className="flex items-center gap-3">
@@ -436,8 +457,8 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
               </ul>
             </div>
 
-            <div>
-              <h4 className="font-serif text-[1.2rem] text-[#9A6B14] font-bold mb-6">
+            <div className="col-span-2 lg:col-span-1">
+              <h4 className="font-serif text-lg sm:text-[1.2rem] text-[#9A6B14] font-bold mb-4 sm:mb-6">
                 Visit Us
               </h4>
               <div className="flex items-start gap-3 mb-4 text-[0.9rem] text-[#9A6B14] leading-relaxed">
@@ -564,7 +585,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
           onClick={() => setIsCartOpen(false)}
         >
           <div
-            className="w-full max-w-[440px] bg-[#FFF8E1] h-full flex flex-col justify-between shadow-[-6px_0_32px_rgba(47,38,34,0.3)]"
+            className="w-full max-w-[440px] bg-[#FFF8E1] h-[100dvh] flex flex-col justify-between shadow-[-6px_0_32px_rgba(47,38,34,0.3)]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}

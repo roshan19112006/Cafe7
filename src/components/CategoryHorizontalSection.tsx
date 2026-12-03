@@ -69,23 +69,23 @@ function CategoryHorizontalSection({
     >
       {/* Category Header matching cafe7.web.app */}
       <div className="category-section-header">
-        <div className="flex items-center justify-between gap-3 w-full">
-          <h3 className="font-serif text-xl sm:text-[1.65rem] font-bold text-[#9A6B14] leading-tight m-0">
+        <div className="flex items-center justify-between gap-2 sm:gap-3 w-full">
+          <h3 className="font-serif text-lg sm:text-[1.65rem] font-bold text-[#9A6B14] leading-tight m-0 truncate">
             {category.name}
           </h3>
 
-          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <span className="category-header-count">
               {category.items.length} items
             </span>
 
             {/* Left / Right Scroll Buttons */}
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1 sm:gap-1.5">
               <button
                 type="button"
                 onClick={() => handleScroll("left")}
                 disabled={!canScrollLeft}
-                className={`w-8 h-8 rounded-full border transition flex items-center justify-center ${
+                className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full border transition flex items-center justify-center ${
                   canScrollLeft
                     ? "bg-[#F3E6C4] border-[#C9A24B] text-[#9A6B14] hover:bg-[#D48006] hover:text-white hover:border-[#D48006] cursor-pointer active:scale-95"
                     : "bg-[#FBF3E0] border-[rgba(169,116,28,0.15)] text-[#9A6B14]/30 cursor-not-allowed"
@@ -93,13 +93,13 @@ function CategoryHorizontalSection({
                 title="Scroll left"
                 aria-label={`Scroll ${category.name} left`}
               >
-                <ChevronLeft className="w-4 h-4" />
+                <ChevronLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </button>
               <button
                 type="button"
                 onClick={() => handleScroll("right")}
                 disabled={!canScrollRight}
-                className={`w-8 h-8 rounded-full border transition flex items-center justify-center ${
+                className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full border transition flex items-center justify-center ${
                   canScrollRight
                     ? "bg-[#D48006] border-[#D48006] text-white hover:bg-[#B86B04] hover:border-[#B86B04] cursor-pointer shadow-xs active:scale-95"
                     : "bg-[#FBF3E0] border-[rgba(169,116,28,0.15)] text-[#9A6B14]/30 cursor-not-allowed"
@@ -107,7 +107,7 @@ function CategoryHorizontalSection({
                 title="Scroll right"
                 aria-label={`Scroll ${category.name} right`}
               >
-                <ChevronRight className="w-4 h-4" />
+                <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </button>
             </div>
           </div>
@@ -131,7 +131,7 @@ function CategoryHorizontalSection({
 
         <div
           ref={scrollRef}
-          className="flex gap-6 overflow-x-auto pt-1 pb-6 px-2 -mx-2 scroll-smooth snap-x snap-mandatory focus:outline-none"
+          className="flex gap-4 sm:gap-6 overflow-x-auto pt-1 pb-5 sm:pb-6 px-2 -mx-2 scroll-smooth snap-x snap-mandatory focus:outline-none"
           style={{
             scrollbarWidth: "thin",
           }}
@@ -139,7 +139,7 @@ function CategoryHorizontalSection({
           {category.items.map((item) => (
             <article
               key={item.id}
-              className="product-card w-[82vw] max-w-[330px] sm:w-[310px] lg:w-[330px] shrink-0 snap-start group"
+              className="product-card w-[76vw] max-w-[295px] sm:w-[310px] lg:w-[330px] shrink-0 snap-start group"
             >
               <div>
                 {/* Item Image with Top-Left Stacked Badges (never overlaps top-right logo) */}
@@ -188,18 +188,18 @@ function CategoryHorizontalSection({
                 </div>
 
                 {/* Item Details */}
-                <div className="px-5 pt-5 pb-3 flex-1 flex flex-col">
-                  <div className="flex items-start justify-between gap-3 mb-2">
-                    <h4 className="font-serif text-[1.15rem] font-bold text-[#9A6B14] leading-snug tracking-[-0.01em]">
+                <div className="px-4 sm:px-5 pt-3.5 sm:pt-5 pb-2.5 sm:pb-3 flex-1 flex flex-col">
+                  <div className="flex items-start justify-between gap-2 sm:gap-3 mb-1.5 sm:mb-2">
+                    <h4 className="font-serif text-[1.02rem] sm:text-[1.15rem] font-bold text-[#9A6B14] leading-snug tracking-[-0.01em]">
                       {item.name}
                     </h4>
-                    <span className="font-sans text-[1.25rem] font-bold text-[#D48006] whitespace-nowrap">
+                    <span className="font-sans text-[1.1rem] sm:text-[1.25rem] font-bold text-[#D48006] whitespace-nowrap">
                       ₹{item.price}
                     </span>
                   </div>
 
                   {item.description && (
-                    <p className="text-[0.825rem] leading-relaxed text-[#111111] line-clamp-2 mb-1">
+                    <p className="text-[0.78rem] sm:text-[0.825rem] leading-relaxed text-[#111111] line-clamp-2 mb-0.5 sm:mb-1">
                       {item.description}
                     </p>
                   )}
@@ -211,7 +211,7 @@ function CategoryHorizontalSection({
                 <button
                   type="button"
                   onClick={() => onAddToCart(item)}
-                  className="flex-1 min-w-0 py-2 px-3 rounded-full bg-[#F3E6C4] hover:bg-[#D48006] text-[#9A6B14] hover:text-white border border-transparent hover:border-[#C9A24B] text-[0.8rem] font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer truncate"
+                  className="flex-1 min-w-0 py-2 px-2.5 sm:px-3 rounded-full bg-[#F3E6C4] hover:bg-[#D48006] text-[#9A6B14] hover:text-white border border-transparent hover:border-[#C9A24B] text-xs sm:text-[0.8rem] font-semibold transition flex items-center justify-center gap-1 cursor-pointer truncate"
                   title={`Add ${item.name} to order`}
                 >
                   <Plus className="w-3.5 h-3.5 shrink-0" />
@@ -222,7 +222,7 @@ function CategoryHorizontalSection({
                   href="https://www.swiggy.com/city/chennai/cafe-7-porur-rest1425555"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="py-2 px-3 rounded-full bg-[#FFF5ED] hover:bg-[#FC8019] text-[#FC8019] hover:text-white border border-[#FED7AA] hover:border-[#FC8019] text-[0.8rem] font-bold transition inline-flex items-center justify-center shrink-0"
+                  className="py-2 px-2.5 sm:px-3 rounded-full bg-[#FFF5ED] hover:bg-[#FC8019] text-[#FC8019] hover:text-white border border-[#FED7AA] hover:border-[#FC8019] text-xs sm:text-[0.8rem] font-bold transition inline-flex items-center justify-center shrink-0"
                   title={`Order ${item.name} on Swiggy`}
                   aria-label={`Order ${item.name} on Swiggy`}
                 >
@@ -233,7 +233,7 @@ function CategoryHorizontalSection({
                   href="https://www.zomato.com/chennai/cafe-7-valasaravakkam/order"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="py-2 px-3 rounded-full bg-[#FFF1F2] hover:bg-[#E23744] text-[#E23744] hover:text-white border border-[#FECDD3] hover:border-[#E23744] text-[0.8rem] font-bold transition inline-flex items-center justify-center shrink-0"
+                  className="py-2 px-2.5 sm:px-3 rounded-full bg-[#FFF1F2] hover:bg-[#E23744] text-[#E23744] hover:text-white border border-[#FECDD3] hover:border-[#E23744] text-xs sm:text-[0.8rem] font-bold transition inline-flex items-center justify-center shrink-0"
                   title={`Order ${item.name} on Zomato`}
                   aria-label={`Order ${item.name} on Zomato`}
                 >

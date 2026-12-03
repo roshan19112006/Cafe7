@@ -111,11 +111,11 @@ export default function ProductDetailModal({
 
   return (
     <div
-      className="fixed inset-0 z-[100] bg-[rgba(236,224,200,0.82)] backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+      className="fixed inset-0 z-[100] bg-[rgba(236,224,200,0.82)] backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-6 overflow-y-auto"
       onClick={onClose}
     >
       <div
-        className="bg-white w-full max-w-[680px] max-h-[90vh] overflow-y-auto rounded-[28px] shadow-[0_20px_50px_rgba(0,0,0,0.5)] relative"
+        className="bg-white w-full max-w-[680px] max-h-[92dvh] overflow-y-auto rounded-t-[28px] sm:rounded-[28px] shadow-[0_20px_50px_rgba(0,0,0,0.5)] relative"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
@@ -123,14 +123,14 @@ export default function ProductDetailModal({
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#F3E6C4] border border-[rgba(216,168,88,0.3)] flex items-center justify-center text-[#9A6B14] hover:bg-[#D48006] hover:text-white transition cursor-pointer z-10"
+          className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 w-9 h-9 rounded-full bg-[#F3E6C4] border border-[rgba(216,168,88,0.3)] flex items-center justify-center text-[#9A6B14] hover:bg-[#D48006] hover:text-white transition cursor-pointer z-10"
           aria-label="Close modal"
         >
           <X className="w-4 h-4" />
         </button>
 
         {/* Product Media */}
-        <div className="relative w-full h-[270px] sm:h-[300px] bg-[#FBF6EA] border-b border-[rgba(169,116,28,0.08)] flex items-center justify-center pt-14 pb-5 px-6">
+        <div className="relative w-full h-[215px] sm:h-[300px] bg-white border-b border-[rgba(169,116,28,0.08)] flex items-center justify-center pt-12 sm:pt-14 pb-4 px-5">
           <div className="absolute top-4 left-4 right-14 flex flex-wrap items-center gap-1.5 z-10">
             <span className={`dietary-tag ${item.isVeg ? "veg" : "non-veg"}`} />
             {item.badge && (

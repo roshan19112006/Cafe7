@@ -78,11 +78,11 @@ export default function Home() {
       />
 
       {/* 2. Signature Plates & Live Offer Showcase */}
-      <section id="offers" className="scroll-mt-28 mb-16">
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.35fr] gap-8 lg:gap-10 items-center">
+      <section id="offers" className="scroll-mt-24 mb-12 sm:mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.35fr] gap-6 sm:gap-8 lg:gap-10 items-center">
           {/* Left Info Column */}
           <div className="flex flex-col">
-            <div className="flex items-center gap-3 flex-wrap mb-3">
+            <div className="flex items-center gap-2.5 flex-wrap mb-2.5">
               <span className="editorial-index-tag">OFFICIAL 2026 MENU</span>
               <span className="live-offer-badge">
                 <span className="live-dot animate-pulse" />
@@ -91,11 +91,11 @@ export default function Home() {
               </span>
             </div>
 
-            <h2 className="font-serif text-3xl sm:text-[2.25rem] font-bold text-[#9A6B14] leading-[1.15] mb-3.5">
+            <h2 className="font-serif text-2xl sm:text-[2.25rem] font-bold text-[#9A6B14] leading-[1.15] mb-3">
               Signature Plates &amp; <em className="not-italic text-[#D48006]">Pours</em>
             </h2>
 
-            <p className="text-[0.95rem] text-[#111111] leading-relaxed max-w-[520px] mb-5">
+            <p className="text-sm sm:text-[0.95rem] text-[#111111] leading-relaxed max-w-[520px] mb-4 sm:mb-5">
               Every dish on our menu is freshly prepared with verified prices and high-resolution photography straight from our kitchen and barista bar.
             </p>
 
@@ -103,7 +103,7 @@ export default function Home() {
               <button
                 type="button"
                 onClick={() => router.push("/menu")}
-                className="btn-editorial-secondary py-2.5 px-5 text-sm"
+                className="btn-editorial-secondary py-2.5 px-5 text-xs sm:text-sm w-full sm:w-auto justify-center"
               >
                 <span>Browse Full Menu ({totalItemCount} Dishes)</span>
                 <ArrowRight className="w-4 h-4" />
@@ -155,13 +155,13 @@ export default function Home() {
               <div className="weekday-offer-card">
                 <div
                   onClick={() => setSelectedOfferPreview(currentOffer)}
-                  className="relative rounded-[14px] overflow-hidden aspect-[4/5] cursor-pointer bg-[#FFF8E1] shadow-[0_4px_12px_rgba(169,116,28,0.12)] group"
+                  className="relative rounded-[14px] overflow-hidden h-[200px] sm:h-auto sm:aspect-[4/5] cursor-pointer bg-[#FFF8E1] shadow-[0_4px_12px_rgba(169,116,28,0.12)] group"
                   title="Click to view full offer poster"
                 >
                   <img
                     src={currentOffer.image}
                     alt={currentOffer.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
                   />
                   <span className="absolute top-2 left-2 bg-[#E11D48] text-white text-[9px] font-extrabold tracking-[0.05em] px-2 py-1 rounded uppercase shadow-sm">
                     {currentOffer.badge || "WEEKDAY EXCLUSIVE"}
@@ -169,41 +169,41 @@ export default function Home() {
                 </div>
 
                 <div className="flex flex-col">
-                  <div className="flex items-center gap-3 flex-wrap mb-2">
-                    <span className="bg-[#FFF1E6] text-[#9A6B14] text-[11px] font-extrabold px-2 py-0.5 rounded uppercase tracking-[0.04em]">
+                  <div className="flex items-center gap-2.5 flex-wrap mb-1.5">
+                    <span className="bg-[#FFF1E6] text-[#9A6B14] text-[10px] sm:text-[11px] font-extrabold px-2 py-0.5 rounded uppercase tracking-[0.04em]">
                       SPECIAL OFFER
                     </span>
                     {currentOffer.validTill && (
-                      <span className="inline-flex items-center gap-1.5 text-xs text-[#26221D] font-medium">
+                      <span className="inline-flex items-center gap-1 text-[11px] sm:text-xs text-[#26221D] font-medium">
                         <Clock className="w-3.5 h-3.5 text-[#9A6B14]" />
                         <span>{currentOffer.validTill}</span>
                       </span>
                     )}
                   </div>
 
-                  <h3 className="font-serif text-xl font-bold text-[#9A6B14] mb-1.5 leading-snug">
+                  <h3 className="font-serif text-lg sm:text-xl font-bold text-[#9A6B14] mb-1.5 leading-snug">
                     {currentOffer.title}
                   </h3>
 
-                  <p className="text-[0.85rem] text-[#111111] leading-relaxed mb-4 line-clamp-3">
+                  <p className="text-xs sm:text-[0.85rem] text-[#111111] leading-relaxed mb-4 line-clamp-3">
                     {currentOffer.description}
                   </p>
 
-                  <div className="flex items-center gap-3 flex-wrap">
+                  <div className="flex items-center gap-2.5 flex-wrap">
                     <a
                       href={getWhatsAppOfferUrl(currentOffer.title)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 bg-[#059669] hover:bg-[#047857] text-white px-4 py-2.5 rounded-full text-[0.85rem] font-bold transition shadow-[0_4px_12px_rgba(5,150,105,0.25)]"
+                      className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 bg-[#059669] hover:bg-[#047857] text-white px-4 py-2.5 rounded-full text-xs sm:text-[0.85rem] font-bold transition shadow-[0_4px_12px_rgba(5,150,105,0.25)] whitespace-nowrap"
                     >
-                      <MessageCircle className="w-4 h-4" />
+                      <MessageCircle className="w-4 h-4 shrink-0" />
                       <span>Claim on WhatsApp</span>
                     </a>
 
                     <button
                       type="button"
                       onClick={() => setSelectedOfferPreview(currentOffer)}
-                      className="inline-flex items-center gap-1.5 bg-[#F3E6C4] hover:bg-[#D48006] text-[#9A6B14] hover:text-white border-[1.5px] border-[#D8A858] hover:border-[#D48006] px-4 py-2.5 rounded-full text-[0.85rem] font-bold transition cursor-pointer shadow-[0_4px_12px_rgba(169,116,28,0.2)]"
+                      className="inline-flex items-center justify-center gap-1.5 bg-[#F3E6C4] hover:bg-[#D48006] text-[#9A6B14] hover:text-white border-[1.5px] border-[#D8A858] hover:border-[#D48006] px-4 py-2.5 rounded-full text-xs sm:text-[0.85rem] font-bold transition cursor-pointer shadow-[0_4px_12px_rgba(169,116,28,0.2)]"
                     >
                       <Eye className="w-4 h-4" />
                       <span>View</span>
@@ -234,40 +234,40 @@ export default function Home() {
       {/* 3. About Café 7 Highlight Section (The Kitchen Manifesto) */}
       <section
         id="about-section"
-        className="scroll-mt-28 mb-20 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center"
+        className="scroll-mt-24 mb-12 sm:mb-20 grid grid-cols-1 lg:grid-cols-2 gap-7 sm:gap-10 lg:gap-14 items-center"
       >
         <div className="manifesto-image-stage">
           <img
             src="/images/items/classic-big-crunch-burger.webp"
             alt="Café 7 Kitchen Craft"
-            className="rounded-[20px] w-full object-contain max-h-[350px] mx-auto drop-shadow-[0_12px_24px_rgba(27,42,30,0.12)]"
+            className="rounded-[20px] w-full object-contain max-h-[210px] sm:max-h-[350px] mx-auto drop-shadow-[0_12px_24px_rgba(27,42,30,0.12)]"
           />
         </div>
 
         <div>
           <span className="section-tag">The Kitchen Manifesto</span>
-          <h2 className="font-serif text-3xl sm:text-[2.75rem] font-bold text-[#9A6B14] leading-[1.15] mb-4">
+          <h2 className="font-serif text-2xl sm:text-[2.75rem] font-bold text-[#9A6B14] leading-[1.15] mb-3.5 sm:mb-4">
             Freshly Crafted. Served with{" "}
             <em className="not-italic text-[#D48006]">Care</em>.
           </h2>
-          <p className="text-base text-[#111111] leading-[1.7] mb-5">
+          <p className="text-sm sm:text-base text-[#111111] leading-[1.65] mb-4 sm:mb-5">
             Located in the heart of Valasaravakkam, Chennai, Café 7 is dedicated to bringing you gourmet comfort food prepared with integrity. We believe great food starts with authentic recipes, freshly baked brioche buns, tender meats, and real fruit purees.
           </p>
           <div className="manifesto-quote-card">
-            <em className="font-serif text-[1.125rem] text-[#26221D] not-italic leading-[1.55] block">
+            <em className="font-serif text-base sm:text-[1.125rem] text-[#26221D] not-italic leading-[1.55] block">
               &ldquo;We believe that comfort food deserves the same dedication, attention to detail, and quality sourcing as fine dining.&rdquo;
             </em>
           </div>
-          <div className="flex flex-col gap-3 mb-7">
-            <div className="flex items-center gap-2.5 text-[0.925rem] text-[#111111] font-medium">
+          <div className="flex flex-col gap-2.5 sm:gap-3 mb-6 sm:mb-7">
+            <div className="flex items-center gap-2.5 text-sm sm:text-[0.925rem] text-[#111111] font-medium">
               <span className="text-[#D48006] font-extrabold">✓</span>
               <span>100% Freshly prepared on order — never pre-cooked</span>
             </div>
-            <div className="flex items-center gap-2.5 text-[0.925rem] text-[#111111] font-medium">
+            <div className="flex items-center gap-2.5 text-sm sm:text-[0.925rem] text-[#111111] font-medium">
               <span className="text-[#D48006] font-extrabold">✓</span>
               <span>Signature house sauces &amp; artisanal brioche buns</span>
             </div>
-            <div className="flex items-center gap-2.5 text-[0.925rem] text-[#111111] font-medium">
+            <div className="flex items-center gap-2.5 text-sm sm:text-[0.925rem] text-[#111111] font-medium">
               <span className="text-[#D48006] font-extrabold">✓</span>
               <span>Strict hygienic food handling &amp; spotless kitchen standards</span>
             </div>
@@ -275,7 +275,7 @@ export default function Home() {
           <button
             type="button"
             onClick={() => router.push("/menu")}
-            className="btn-editorial-primary py-3 px-6 inline-flex"
+            className="btn-editorial-primary py-3 px-6 inline-flex w-full sm:w-auto justify-center"
           >
             <span>Explore Our {totalItemCount} Menu Dishes</span>
             <ArrowRight className="w-4 h-4" />
@@ -284,13 +284,13 @@ export default function Home() {
       </section>
 
       {/* 4. Signature Combos Section */}
-      <section id="home-combos-section" className="mb-20">
-        <div className="flex items-end justify-between border-b border-[rgba(169,116,28,0.12)] pb-3.5 mb-8 gap-4 flex-wrap">
+      <section id="home-combos-section" className="mb-12 sm:mb-20">
+        <div className="flex items-end justify-between border-b border-[rgba(169,116,28,0.12)] pb-3 mb-6 sm:mb-8 gap-3 flex-wrap">
           <div>
-            <h2 className="font-serif text-3xl sm:text-[2.2rem] font-bold text-[#9A6B14] mb-1 leading-tight">
+            <h2 className="font-serif text-2xl sm:text-[2.2rem] font-bold text-[#9A6B14] mb-1 leading-tight">
               Combos
             </h2>
-            <p className="text-[0.88rem] text-[#111111] m-0">
+            <p className="text-xs sm:text-[0.88rem] text-[#111111] m-0">
               Value combos available exclusively when you order any burger or wrap
             </p>
           </div>
@@ -365,34 +365,34 @@ export default function Home() {
               </span>
             </div>
 
-            <h3 className="font-serif text-[2rem] text-[#9A6B14] mt-2 mb-4 tracking-[-0.01em] leading-tight">
+            <h3 className="font-serif text-2xl sm:text-[2rem] text-[#9A6B14] mt-2 mb-3 tracking-[-0.01em] leading-tight">
               Visit Our <em className="not-italic text-[#D48006]">Neighborhood Café</em>
             </h3>
 
-            <p className="text-[0.95rem] text-[#111111] leading-[1.65] mb-7">
+            <p className="text-sm sm:text-[0.95rem] text-[#111111] leading-[1.6] mb-5 sm:mb-7">
               <strong className="text-[#9A6B14]">Address:</strong> 74, Radha Ave Main Rd, Velan Nagar, Valasaravakkam, Chennai, Tamil Nadu 600087, India.
             </p>
 
-            <div className="flex gap-4 flex-wrap">
-              <a href="tel:+917200699989" className="btn-editorial-primary py-3 px-6">
+            <div className="grid grid-cols-1 sm:flex gap-2.5 sm:gap-4">
+              <a href="tel:+917200699989" className="btn-editorial-primary py-3 px-5 justify-center">
                 <Phone className="w-4 h-4" />
                 <span>Call +91 72006 99989</span>
               </a>
               <button
                 type="button"
                 onClick={() => setIsMapOpen((prev) => !prev)}
-                className="btn-editorial-secondary py-3 px-6"
+                className="btn-editorial-secondary py-3 px-5 justify-center"
               >
                 <span>{isMapOpen ? "Hide Map" : "View Map & Hours"}</span>
               </button>
             </div>
           </div>
 
-          <div className="bg-[#FBF6EA] rounded-[20px] p-7 border border-[rgba(169,116,28,0.12)] text-center shadow-[0_4px_16px_rgba(169,116,28,0.06)]">
-            <div className="font-serif text-[1.35rem] font-bold text-[#9A6B14] mb-3">
+          <div className="bg-[#FBF6EA] rounded-[18px] sm:rounded-[20px] p-5 sm:p-7 border border-[rgba(169,116,28,0.12)] text-center shadow-[0_4px_16px_rgba(169,116,28,0.06)]">
+            <div className="font-serif text-lg sm:text-[1.35rem] font-bold text-[#9A6B14] mb-2 sm:mb-3">
               Opening Hours
             </div>
-            <div className="text-sm text-[#111111] mb-5">
+            <div className="text-xs sm:text-sm text-[#111111] mb-4 sm:mb-5">
               All days: <strong className="text-[#9A6B14]">10:00 AM – 10:00 PM</strong>
             </div>
             <span className="inline-block bg-[#059669] text-white text-[10px] font-extrabold uppercase tracking-[0.08em] px-3.5 py-1.5 rounded-full shadow-xs">
