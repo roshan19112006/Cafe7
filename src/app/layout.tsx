@@ -1,29 +1,38 @@
 import type { Metadata } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import { Plus_Jakarta_Sans, Roboto_Serif } from "next/font/google";
 import "./globals.css";
+import { CartProvider } from "@/context/CartContext";
+import SiteShell from "@/components/SiteShell";
 
-const inter = Inter({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-sans",
   display: "swap",
 });
 
-const playfair = Playfair_Display({
+const robotoSerif = Roboto_Serif({
   subsets: ["latin"],
-  variable: "--font-playfair",
+  weight: ["600", "700", "800"],
+  variable: "--font-serif",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://cafe7.vercel.app"),
-  title: "Cafe 7 | Freshly Crafted. Served with Care.",
-  description: "Cafe 7 offers premium burgers, coffee, wraps, wings and comfort food in a refined café setting in Chennai.",
+  title: "Café 7 – Freshly Crafted. Served with Care. | Valasaravakkam, Chennai",
+  description:
+    "Welcome to Café 7 in Valasaravakkam, Chennai. Indulge in gourmet brioche burgers, loaded fries, crispy wings, wraps, and specialty hot & iced coffees.",
   keywords: ["Cafe 7", "coffee", "burgers", "Chennai", "premium cafe", "wings", "fries"],
+  icons: {
+    icon: "/images/cafe7-logo.webp",
+  },
   openGraph: {
-    title: "Cafe 7 — Premium Burgers • Fries • Coffee",
-    description: "Freshly Crafted. Served with Care. Explore the newly updated menu with burgers, coffee and desserts.",
+    title: "Café 7 — Premium Burgers • Fries • Coffee",
+    description:
+      "Freshly Crafted. Served with Care. Explore the newly updated menu with burgers, coffee and desserts.",
     images: ["/images/hero_burger.webp"],
-  }
+  },
 };
 
 export default function RootLayout({
@@ -32,9 +41,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`h-full scroll-smooth ${inter.variable} ${playfair.variable}`}>
-      <body className="min-h-full bg-[#FBF8F4] text-[#3B312C] antialiased">
-        {children}
+    <html lang="en" className={`h-full scroll-smooth ${plusJakarta.variable} ${robotoSerif.variable}`}>
+      <body className="min-h-full bg-[#FBF6EA] text-[#111111] antialiased">
+        <CartProvider>
+          <SiteShell>{children}</SiteShell>
+        </CartProvider>
       </body>
     </html>
   );
