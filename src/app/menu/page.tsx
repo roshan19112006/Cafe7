@@ -6,6 +6,7 @@ import { MENU_CATEGORIES, MenuItem } from "@/data/menu";
 import { useCart } from "@/context/CartContext";
 import CategoryHorizontalSection from "@/components/CategoryHorizontalSection";
 import ProductDetailModal from "@/components/ProductDetailModal";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   Search,
   X,
@@ -67,13 +68,11 @@ function MenuCatalogueContent() {
   const dropdownRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
 
-  // Sync URL ?category= changes
   useEffect(() => {
     const paramCat = searchParams.get("category") || "all";
     setActiveTab(paramCat);
   }, [searchParams]);
 
-  // Focus search input if navigated via #menu-search-input
   useEffect(() => {
     if (typeof window !== "undefined" && window.location.hash === "#menu-search-input") {
       setTimeout(() => searchInputRef.current?.focus(), 200);
@@ -196,32 +195,42 @@ function MenuCatalogueContent() {
   };
 
   return (
-    <div className="pb-8 sm:pb-12">
-      {/* Page Intro Header matching cafe7.web.app/pages/menu.html */}
-      <div className="mb-5 sm:mb-8">
+    <div className="pb-10 sm:pb-14">
+      {/* Page Intro Header */}
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        className="mb-6 sm:mb-8"
+      >
         <div className="flex items-center justify-between flex-wrap gap-2.5 mb-2">
-          <span className="section-tag mb-0">Signature Plates &amp; Pours</span>
+          <span className="section-tag mb-0">Kitchen &amp; Barista Lineup</span>
           {activeTab !== "all" && (
             <button
               type="button"
               onClick={() => setIsPickerOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F3E6C4] text-[#9A6B14] border border-[#C9A24B] text-xs font-bold hover:bg-[#D48006] hover:text-white transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#171311] text-white text-xs font-bold hover:bg-[#E85D2A] transition cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>All Categories</span>
+              <span>All Sections</span>
             </button>
           )}
         </div>
-        <h1 className="font-serif text-2xl sm:text-[2.75rem] font-bold text-[#9A6B14] leading-[1.15] tracking-[-0.02em]">
-          The Culinary <em className="not-italic text-[#D48006]">Catalogue</em>
+        <h1 className="font-serif text-3xl sm:text-[2.85rem] font-extrabold text-[#171311] leading-[1.12] tracking-[-0.025em]">
+          Every Fresh <em className="not-italic text-[#E85D2A]">Bite &amp; Pour</em>
         </h1>
-        <p className="text-sm sm:text-[1.025rem] text-[#111111] mt-2 max-w-[680px] leading-[1.6]">
-          Explore all {totalItemCount} handcrafted culinary creations across {MENU_CATEGORIES.length} sections. Prepared fresh to order with pure ingredients, artisanal brioche buns, and served with utmost care.
+        <p className="text-sm sm:text-[1.025rem] text-[#4E453F] mt-2 max-w-[680px] leading-[1.6]">
+          Swipe across {totalItemCount} freshly prepared creations across {MENU_CATEGORIES.length} kitchen and coffee-bar sections—add straight to your pickup bag or jump to Swiggy and Zomato.
         </p>
-      </div>
+      </motion.div>
 
       {/* Controls Toolbar */}
-      <div className="menu-controls">
+      <motion.div
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+        className="menu-controls"
+      >
         <div className="flex flex-wrap md:flex-nowrap items-center gap-3 md:gap-4 w-full">
           {/* Custom Category Dropdown */}
           <div ref={dropdownRef} className="relative w-full md:w-[270px] shrink-0 z-30">
@@ -230,86 +239,92 @@ function MenuCatalogueContent() {
               onClick={() => setIsCatDropdownOpen((prev) => !prev)}
               aria-haspopup="listbox"
               aria-expanded={isCatDropdownOpen}
-              className="w-full flex items-center gap-2.5 bg-white text-[#111111] border-[1.5px] border-[rgba(169,116,28,0.2)] hover:border-[#C9A24B] rounded-[14px] px-4 py-2.5 text-sm font-bold shadow-[0_2px_8px_rgba(169,116,28,0.06)] transition cursor-pointer"
+              className="w-full flex items-center gap-2.5 bg-[#F6F4F0] text-[#171311] border border-black/10 hover:border-[#E85D2A] rounded-2xl px-4 py-2.5 text-sm font-bold transition cursor-pointer"
             >
-              <span className="inline-flex items-center justify-center w-7 h-7 rounded-[9px] bg-[#F4EAD2] text-[#9A6B14] shrink-0">
+              <span className="inline-flex items-center justify-center w-7 h-7 rounded-xl bg-[#171311] text-white shrink-0">
                 <LayoutGrid className="w-4 h-4" />
               </span>
               <span className="flex-1 text-left truncate">{activeDropdownLabel}</span>
               <ChevronDown
-                className={`w-4 h-4 text-[#111111] transition-transform duration-200 ${
+                className={`w-4 h-4 text-[#171311] transition-transform duration-200 ${
                   isCatDropdownOpen ? "rotate-180" : ""
                 }`}
               />
             </button>
 
-            {isCatDropdownOpen && (
-              <ul
-                role="listbox"
-                className="absolute top-[calc(100%+8px)] left-0 w-full sm:w-[300px] max-h-[380px] overflow-y-auto p-2 bg-[#F3E6C4] border border-[rgba(232,177,74,0.3)] outline-1 outline-[#C9A24B] rounded-[18px] shadow-[0_18px_40px_rgba(169,116,28,0.45)] z-50"
-              >
-                {(() => {
-                  let lastGroup = "";
-                  return dropdownOptions.map((opt) => {
-                    const showGroup = opt.group && opt.group !== lastGroup;
-                    if (opt.group) lastGroup = opt.group;
-                    const isActive = activeTab === opt.id;
-                    return (
-                      <React.Fragment key={opt.id}>
-                        {showGroup && (
-                          <li className="px-3 pt-2.5 pb-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#9A6B14]">
-                            {opt.group}
-                          </li>
-                        )}
-                        <li>
-                          <button
-                            type="button"
-                            onClick={() => selectCategory(opt.id)}
-                            className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-[0.85rem] font-semibold text-left transition cursor-pointer ${
-                              isActive
-                                ? "bg-gradient-to-br from-[#D48006] to-[#B06800] text-[#FFF8E1]"
-                                : "text-[#9A6B14] hover:bg-white/40"
-                            }`}
-                          >
-                            <span className="truncate">{opt.label}</span>
-                            <span
-                              className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
+            <AnimatePresence>
+              {isCatDropdownOpen && (
+                <motion.ul
+                  initial={{ opacity: 0, y: -8, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -6, scale: 0.98 }}
+                  transition={{ duration: 0.18 }}
+                  role="listbox"
+                  className="absolute top-[calc(100%+8px)] left-0 w-full sm:w-[300px] max-h-[380px] overflow-y-auto p-2 bg-[#171311] border border-white/15 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.45)] z-50"
+                >
+                  {(() => {
+                    let lastGroup = "";
+                    return dropdownOptions.map((opt) => {
+                      const showGroup = opt.group && opt.group !== lastGroup;
+                      if (opt.group) lastGroup = opt.group;
+                      const isActive = activeTab === opt.id;
+                      return (
+                        <React.Fragment key={opt.id}>
+                          {showGroup && (
+                            <li className="px-3 pt-2.5 pb-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#FF9D76]">
+                              {opt.group}
+                            </li>
+                          )}
+                          <li>
+                            <button
+                              type="button"
+                              onClick={() => selectCategory(opt.id)}
+                              className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-[0.85rem] font-semibold text-left transition cursor-pointer ${
                                 isActive
-                                  ? "bg-white/25 text-[#FFF8E1]"
-                                  : "bg-[rgba(232,177,74,0.22)] text-[#9A6B14]"
+                                  ? "bg-[#E85D2A] text-white"
+                                  : "text-[#EDE6DD] hover:bg-white/10"
                               }`}
                             >
-                              {opt.count}
-                            </span>
-                          </button>
-                        </li>
-                      </React.Fragment>
-                    );
-                  });
-                })()}
-              </ul>
-            )}
+                              <span className="truncate">{opt.label}</span>
+                              <span
+                                className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
+                                  isActive
+                                    ? "bg-white/25 text-white"
+                                    : "bg-white/10 text-[#D7CFC6]"
+                                }`}
+                              >
+                                {opt.count}
+                              </span>
+                            </button>
+                          </li>
+                        </React.Fragment>
+                      );
+                    });
+                  })()}
+                </motion.ul>
+              )}
+            </AnimatePresence>
           </div>
 
           {/* Pill Search Box */}
           <div className="relative flex-1 min-w-0">
-            <Search className="absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 w-[17px] h-[17px] text-[#333333] pointer-events-none" />
+            <Search className="absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 w-[17px] h-[17px] text-[#786D65] pointer-events-none" />
             <input
               ref={searchInputRef}
               id="menu-search-input"
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search burgers, wraps, fries, coffee..."
+              placeholder="Find burgers, wraps, crispy wings, cold brew..."
               aria-label="Search menu products"
-              className="w-full py-2.5 sm:py-3 pl-10 sm:pl-11 pr-9 rounded-full border-[1.5px] border-[rgba(169,116,28,0.25)] bg-[#FFF8E1] focus:bg-white focus:border-[#D48006] focus:outline-none focus:ring-3 focus:ring-[#D48006]/20 text-base sm:text-[0.95rem] text-[#26221D] placeholder:text-[#555555] placeholder:text-sm transition"
+              className="w-full py-2.5 sm:py-3 pl-10 sm:pl-11 pr-9 rounded-full border border-black/12 bg-[#F6F4F0] focus:bg-white focus:border-[#E85D2A] focus:outline-none focus:ring-3 focus:ring-[#E85D2A]/15 text-base sm:text-[0.95rem] text-[#171311] placeholder:text-[#786D65] placeholder:text-sm transition"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
                 aria-label="Clear search input"
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#333333] hover:text-[#111111] cursor-pointer"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#4E453F] hover:text-[#171311] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -320,7 +335,7 @@ function MenuCatalogueContent() {
           <button
             type="button"
             onClick={() => setIsMenuCardOpen(true)}
-            className="inline-flex items-center gap-2 px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-full bg-gradient-to-br from-[#E58A1F] to-[#D97706] hover:from-[#D97706] hover:to-[#B45309] text-white font-bold text-xs sm:text-[0.85rem] border border-[#D48006] shadow-[0_4px_12px_rgba(217,119,6,0.3)] hover:-translate-y-0.5 transition cursor-pointer shrink-0"
+            className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-full bg-[#171311] hover:bg-[#E85D2A] text-white font-bold text-xs sm:text-[0.85rem] shadow-sm hover:-translate-y-0.5 transition cursor-pointer shrink-0"
             title="View Official Print Menu Card"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -328,101 +343,101 @@ function MenuCatalogueContent() {
               <path d="M3 9h18" />
               <path d="M9 21V9" />
             </svg>
-            <span className="hidden sm:inline">Menu Card</span>
+            <span className="hidden sm:inline">Print Menu</span>
           </button>
         </div>
 
         {/* Dietary & Bestseller Filter Row */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 pt-2 border-t border-[rgba(169,116,28,0.1)]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 pt-2 border-t border-black/6">
           <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto scrollbar-none pb-0.5 sm:pb-0">
-            <button
-              type="button"
-              onClick={() => setDietaryFilter("all")}
-              className={`whitespace-nowrap px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-[0.85rem] font-bold border transition cursor-pointer ${
-                dietaryFilter === "all"
-                  ? "bg-[#D48006] text-white border-[#D48006] shadow-[0_4px_14px_rgba(212,128,6,0.35)]"
-                  : "bg-[#FFF8E1] text-[#26221D] border-[rgba(169,116,28,0.15)] hover:bg-[#F6EBD3]"
-              }`}
-            >
-              All Items
-            </button>
+            {[
+              { id: "all" as const, label: "All Dishes", activeBg: "bg-[#171311]", dotColor: null },
+              { id: "veg" as const, label: "Pure Veg", activeBg: "bg-[#1E7F5C]", dotColor: "#1E7F5C" },
+              { id: "non-veg" as const, label: "Non-Veg", activeBg: "bg-[#DC2626]", dotColor: "#DC2626" },
+            ].map((pill) => {
+              const isSelected = dietaryFilter === pill.id;
+              return (
+                <motion.button
+                  key={pill.id}
+                  type="button"
+                  whileTap={{ scale: 0.95 }}
+                  onClick={() => setDietaryFilter(pill.id)}
+                  className={`relative whitespace-nowrap inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-[0.84rem] font-bold border transition cursor-pointer z-10 ${
+                    isSelected
+                      ? "text-white border-transparent"
+                      : "bg-[#F6F4F0] text-[#4E453F] border-black/10 hover:bg-[#ECE7DF]"
+                  }`}
+                >
+                  {isSelected && (
+                    <motion.span
+                      layoutId="menu-dietary-pill"
+                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                      className={`absolute inset-0 rounded-full -z-10 ${pill.activeBg}`}
+                    />
+                  )}
+                  {pill.dotColor && (
+                    <span
+                      className="w-3.5 h-3.5 rounded-[4px] border-[1.5px] bg-white inline-flex items-center justify-center"
+                      style={{ borderColor: pill.dotColor }}
+                    >
+                      <span
+                        className="w-1.5 h-1.5 rounded-full"
+                        style={{ backgroundColor: pill.dotColor }}
+                      />
+                    </span>
+                  )}
+                  <span>{pill.label}</span>
+                </motion.button>
+              );
+            })}
 
-            <button
+            <motion.button
               type="button"
-              onClick={() => setDietaryFilter("veg")}
-              className={`whitespace-nowrap inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-[0.85rem] font-bold border transition cursor-pointer ${
-                dietaryFilter === "veg"
-                  ? "bg-[#16A34A] text-white border-[#16A34A] shadow-sm"
-                  : "bg-[#FFF8E1] text-[#26221D] border-[rgba(169,116,28,0.15)] hover:bg-[#F6EBD3]"
-              }`}
-            >
-              <span className="w-3.5 h-3.5 rounded-[3px] border-[1.5px] border-[#16A34A] bg-white inline-flex items-center justify-center">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A]" />
-              </span>
-              <span>Veg Only</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setDietaryFilter("non-veg")}
-              className={`whitespace-nowrap inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-[0.85rem] font-bold border transition cursor-pointer ${
-                dietaryFilter === "non-veg"
-                  ? "bg-[#DC2626] text-white border-[#DC2626] shadow-sm"
-                  : "bg-[#FFF8E1] text-[#26221D] border-[rgba(169,116,28,0.15)] hover:bg-[#F6EBD3]"
-              }`}
-            >
-              <span className="w-3.5 h-3.5 rounded-[3px] border-[1.5px] border-[#DC2626] bg-white inline-flex items-center justify-center">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#DC2626]" />
-              </span>
-              <span>Non-Veg</span>
-            </button>
-
-            <button
-              type="button"
+              whileTap={{ scale: 0.95 }}
               onClick={() => setBestsellerOnly((prev) => !prev)}
-              className={`whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-[0.85rem] font-bold border transition cursor-pointer ${
+              className={`whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-[0.84rem] font-bold border transition cursor-pointer ${
                 bestsellerOnly
-                  ? "bg-[#D48006] text-white border-[#D48006] shadow-sm"
-                  : "bg-[#FFF8E1] text-[#26221D] border-[rgba(169,116,28,0.15)] hover:bg-[#F6EBD3]"
+                  ? "bg-[#E85D2A] text-white border-[#E85D2A] shadow-sm"
+                  : "bg-[#F6F4F0] text-[#4E453F] border-black/10 hover:bg-[#ECE7DF]"
               }`}
             >
               <Star className="w-3.5 h-3.5 fill-current" />
-              <span>Bestsellers Only</span>
-            </button>
+              <span>House Favorites</span>
+            </motion.button>
           </div>
 
-          <div className="flex items-center justify-between sm:justify-end gap-3 text-xs sm:text-[0.85rem] text-[#111111]">
+          <div className="flex items-center justify-between sm:justify-end gap-3 text-xs sm:text-[0.84rem] text-[#4E453F]">
             <span>
-              Showing {filteredItemCount} of {totalItemCount} items
+              {filteredItemCount} of {totalItemCount} plates shown
             </span>
             <button
               type="button"
               onClick={resetFilters}
-              className="text-[#D48006] font-semibold underline cursor-pointer"
+              className="text-[#E85D2A] font-bold underline cursor-pointer"
             >
-              Reset Filters
+              Clear All
             </button>
           </div>
         </div>
-      </div>
+      </motion.div>
 
       {/* Horizontal Right-Side Scrolling Category Sections */}
       <div className="space-y-12">
         {displayedCategories.length === 0 ? (
-          <div className="text-center py-16 px-6 bg-white rounded-[28px] border border-dashed border-[rgba(169,116,28,0.2)]">
-            <Search className="w-12 h-12 mx-auto text-[#26221D]/40 mb-3" />
-            <h3 className="font-serif text-2xl text-[#9A6B14] mb-1.5">
-              No matching culinary items
+          <div className="text-center py-16 px-6 bg-white rounded-[28px] border border-dashed border-black/15">
+            <Search className="w-12 h-12 mx-auto text-[#786D65] mb-3" />
+            <h3 className="font-serif text-2xl text-[#171311] mb-1.5">
+              Nothing matched those filters
             </h3>
-            <p className="text-sm text-[#111111] max-w-md mx-auto mb-5">
-              We couldn&apos;t find any menu items matching your filter criteria. Try resetting filters or searching with another term.
+            <p className="text-sm text-[#4E453F] max-w-md mx-auto mb-5">
+              Try a different keyword or reset the dietary toggles to view every dish in our kitchen.
             </p>
             <button
               type="button"
               onClick={resetFilters}
-              className="px-5 py-2.5 rounded-full bg-[#FFF8E1] text-[#D48006] border border-[rgba(169,116,28,0.25)] hover:bg-[#D48006] hover:text-white text-xs font-bold transition cursor-pointer"
+              className="px-5 py-2.5 rounded-full bg-[#171311] text-white hover:bg-[#E85D2A] text-xs font-bold transition cursor-pointer"
             >
-              Clear Filters &amp; Show All
+              Show Everything
             </button>
           </div>
         ) : (
@@ -453,8 +468,8 @@ export default function MenuPage() {
   return (
     <Suspense
       fallback={
-        <div className="py-24 text-center text-[#9A6B14] font-serif text-lg">
-          Loading Café 7 Menu...
+        <div className="py-24 text-center text-[#171311] font-serif text-lg">
+          Warming up the Café 7 catalogue...
         </div>
       }
     >

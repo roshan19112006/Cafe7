@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Roboto_Serif } from "next/font/google";
+import { Outfit, Fraunces } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
 import SiteShell from "@/components/SiteShell";
 
-const plusJakarta = Plus_Jakarta_Sans({
+const outfit = Outfit({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
   variable: "--font-sans",
   display: "swap",
 });
 
-const robotoSerif = Roboto_Serif({
+const fraunces = Fraunces({
   subsets: ["latin"],
   weight: ["600", "700", "800"],
   variable: "--font-serif",
@@ -20,17 +20,17 @@ const robotoSerif = Roboto_Serif({
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://cafe7.vercel.app"),
-  title: "Café 7 – Freshly Crafted. Served with Care. | Valasaravakkam, Chennai",
+  title: "Café 7 – Flame-Seared Burgers & Specialty Coffee | Chennai",
   description:
-    "Welcome to Café 7 in Valasaravakkam, Chennai. Indulge in gourmet brioche burgers, loaded fries, crispy wings, wraps, and specialty hot & iced coffees.",
+    "Café 7 in Valasaravakkam, Chennai: artisanal brioche burgers, loaded fries, crisp wings, wraps, shakes, and barista-pulled coffee crafted to order.",
   keywords: ["Cafe 7", "coffee", "burgers", "Chennai", "premium cafe", "wings", "fries"],
   icons: {
     icon: "/images/cafe7-logo.webp",
   },
   openGraph: {
-    title: "Café 7 — Premium Burgers • Fries • Coffee",
+    title: "Café 7 — Burgers • Loaded Fries • Specialty Coffee",
     description:
-      "Freshly Crafted. Served with Care. Explore the newly updated menu with burgers, coffee and desserts.",
+      "Seared Fresh. Brewed Slow. Explore Café 7's handcrafted burgers, coolers, and barista pours in Valasaravakkam, Chennai.",
     images: ["/images/hero_burger.webp"],
   },
 };
@@ -41,8 +41,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`h-full scroll-smooth ${plusJakarta.variable} ${robotoSerif.variable}`}>
-      <body className="min-h-full bg-[#FBF6EA] text-[#111111] antialiased">
+    <html lang="en" className={`h-full scroll-smooth ${outfit.variable} ${fraunces.variable}`}>
+      <body className="min-h-full bg-[#F6F4F0] text-[#171311] antialiased">
         <CartProvider>
           <SiteShell>{children}</SiteShell>
         </CartProvider>

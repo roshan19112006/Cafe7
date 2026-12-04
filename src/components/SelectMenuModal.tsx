@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { X } from "lucide-react";
 
 interface PickerItem {
   catId: string;
@@ -68,81 +70,128 @@ export default function SelectMenuModal({
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
-
   return (
-    <div
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-start p-3 sm:p-8 bg-[rgba(236,224,200,0.82)] backdrop-blur-md animate-in fade-in duration-200"
-      onClick={onClose}
-    >
-      <div
-        className="relative w-full max-w-[1100px] flex-1 min-h-0 flex flex-col bg-[#FBF5E6] border border-[rgba(169,116,28,0.55)] rounded-[18px] pt-11 pb-3 px-3 sm:px-8 shadow-[0_24px_60px_rgba(169,116,28,0.25)] mt-4"
-        onClick={(e) => e.stopPropagation()}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="mpick-title"
-      >
-        <h2
-          id="mpick-title"
-          className="absolute -top-5 left-1/2 -translate-x-1/2 px-10 py-2.5 rounded-full whitespace-nowrap bg-gradient-to-br from-[#F6EBCF] to-[#E9D6A6] text-[#9A6B14] border border-[#C9A24B] font-serif text-base font-bold tracking-[0.06em] shadow-[0_8px_20px_rgba(169,116,28,0.25)]"
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          key="select-menu-backdrop"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.24 }}
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-start p-3 sm:p-8 bg-black/70 backdrop-blur-md"
+          onClick={onClose}
         >
-          Select Menu
-        </h2>
-
-        <div className="flex-1 min-h-0 overflow-y-auto px-1 py-2">
-          <button
-            type="button"
-            onClick={() => {
-              onSelectCategory("all");
-              onClose();
-            }}
-            className="w-full flex items-baseline justify-between px-4 py-3 mb-2 rounded-xl bg-[#F3E6C4] border border-[rgba(201,162,75,0.5)] text-[#9A6B14] font-serif font-bold cursor-pointer hover:bg-[#EEDBB0] transition"
+          <motion.div
+            initial={{ opacity: 0, y: -28, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -16, scale: 0.96 }}
+            transition={{ type: "spring", stiffness: 320, damping: 28 }}
+            className="relative w-full max-w-[1100px] flex-1 min-h-0 flex flex-col bg-[#F6F4F0] border border-white/20 rounded-[26px] pt-11 pb-3 px-3 sm:px-8 shadow-[0_28px_70px_rgba(0,0,0,0.45)] mt-4"
+            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="mpick-title"
           >
-            <span>Full Menu</span>
-            <small className="font-sans font-medium text-xs text-[#9A6B14]">All dishes</small>
-          </button>
+            <motion.h2
+              id="mpick-title"
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1, duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute -top-5 left-1/2 -translate-x-1/2 px-9 py-2.5 rounded-full whitespace-nowrap bg-[#171311] text-white border border-white/15 font-serif text-base font-bold tracking-[0.04em] shadow-lg"
+            >
+              Choose Category
+            </motion.h2>
 
-          {PICKER_GROUPS.map((group) => (
-            <div key={group.title}>
-              <h3 className="mt-5 mb-3 mx-1 font-serif text-base sm:text-xl text-[#9A6B14] font-bold">
-                {group.title}
-              </h3>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-5">
-                {group.items.map((item) => (
-                  <button
-                    key={item.catId}
-                    type="button"
-                    onClick={() => {
-                      onSelectCategory(item.catId);
-                      onClose();
-                    }}
-                    className="block text-left rounded-xl overflow-hidden bg-[#FFFDF6] text-[#9A6B14] shadow-[0_3px_10px_rgba(169,116,28,0.15)] hover:-translate-y-0.5 hover:shadow-[0_8px_18px_rgba(169,116,28,0.2)] transition cursor-pointer"
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close category menu"
+              className="absolute top-3 right-3 sm:top-4 sm:right-4 w-9 h-9 rounded-full bg-[#ECE7DF] hover:bg-[#E85D2A] text-[#171311] hover:text-white flex items-center justify-center transition cursor-pointer z-20 shadow-xs"
+            >
+              <X className="w-4 h-4" strokeWidth={2.4} />
+            </button>
+
+            <div className="flex-1 min-h-0 overflow-y-auto px-1 py-2">
+              <motion.button
+                type="button"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.08, duration: 0.25 }}
+                whileHover={{ x: 2 }}
+                whileTap={{ scale: 0.99 }}
+                onClick={() => {
+                  onSelectCategory("all");
+                  onClose();
+                }}
+                className="w-full flex items-baseline justify-between px-4 py-3.5 mb-2 rounded-2xl bg-[#171311] text-white font-serif font-bold cursor-pointer hover:bg-[#E85D2A] transition"
+              >
+                <span>View Complete Menu</span>
+                <small className="font-sans font-semibold text-xs text-white/80">All 14 sections</small>
+              </motion.button>
+
+              {PICKER_GROUPS.map((group, gIdx) => (
+                <div key={group.title}>
+                  <motion.h3
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.1 + gIdx * 0.06, duration: 0.28 }}
+                    className="mt-5 mb-3 mx-1 font-serif text-base sm:text-xl text-[#171311] font-extrabold"
                   >
-                    <span className="block aspect-[4/3] bg-white">
-                      <img
-                        src={`/images/items/${item.img}.webp`}
-                        alt={item.title}
-                        className="w-full h-full object-contain block"
-                      />
-                    </span>
-                    <span className="block px-3.5 py-2.5 sm:py-3 bg-[#F3E6C4] font-bold text-xs sm:text-base leading-tight text-[#9A6B14]">
-                      {item.title}
-                    </span>
-                  </button>
-                ))}
-              </div>
+                    {group.title}
+                  </motion.h3>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-5">
+                    {group.items.map((item, iIdx) => (
+                      <motion.button
+                        key={item.catId}
+                        type="button"
+                        initial={{ opacity: 0, y: 16, scale: 0.96 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        transition={{
+                          delay: Math.min(0.12 + (gIdx * 3 + iIdx) * 0.03, 0.45),
+                          duration: 0.3,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        whileHover={{ y: -3 }}
+                        whileTap={{ scale: 0.97 }}
+                        onClick={() => {
+                          onSelectCategory(item.catId);
+                          onClose();
+                        }}
+                        className="block text-left rounded-2xl overflow-hidden bg-white text-[#171311] border border-black/8 shadow-xs hover:shadow-lg hover:border-[#E85D2A]/40 transition-all cursor-pointer"
+                      >
+                        <span className="block aspect-[4/3] bg-[#FAF9F6]">
+                          <img
+                            src={`/images/items/${item.img}.webp`}
+                            alt={item.title}
+                            className="w-full h-full object-contain block"
+                          />
+                        </span>
+                        <span className="block px-3.5 py-2.5 sm:py-3 bg-[#ECE7DF] font-bold text-xs sm:text-sm leading-tight text-[#171311]">
+                          {item.title}
+                        </span>
+                      </motion.button>
+                    ))}
+                  </div>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
-      </div>
+          </motion.div>
 
-      <button
-        type="button"
-        onClick={onClose}
-        className="mt-3 shrink-0 px-8 py-2.5 rounded-full bg-[#F6EBCF] hover:bg-[#EFDDAE] text-[#9A6B14] border border-[#C9A24B] font-bold text-sm cursor-pointer transition"
-      >
-        Close
-      </button>
-    </div>
+          <motion.button
+            type="button"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 10 }}
+            transition={{ delay: 0.16, duration: 0.25 }}
+            whileTap={{ scale: 0.96 }}
+            onClick={onClose}
+            className="mt-3 shrink-0 px-8 py-2.5 rounded-full bg-white hover:bg-[#E85D2A] text-[#171311] hover:text-white font-bold text-sm shadow-lg cursor-pointer transition"
+          >
+            Close Picker
+          </motion.button>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

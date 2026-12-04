@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { MENU_CATEGORIES } from "@/data/menu";
 import { Offer, deleteOfferFromServer } from "@/data/offers";
 import { useCart } from "@/context/CartContext";
 import HeroCarousel from "@/components/HeroCarousel";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   ExternalLink,
   Phone,
@@ -17,18 +18,22 @@ import {
   ChevronRight,
   MessageCircle,
   ArrowRight,
+  MapPin,
+  Flame,
 } from "lucide-react";
 
 const WEEKDAY_FALLBACK_OFFER: Offer = {
   id: "weekday-collection-default",
-  title: "The CAFE 7 Weekday Collection",
+  title: "The Café 7 Weekday Drop",
   badge: "WEEKDAY EXCLUSIVE",
-  validTill: "Monday to Friday • 10:00 AM - 5:00 PM",
+  validTill: "Mon – Fri • 10:00 AM – 5:00 PM",
   description:
-    "Enjoy our exclusive weekday selection at Café 7, featuring specially priced Burger Combos, Shawarma Wraps and Kids' Meals. Available Monday to Friday, from 9:00 AM to 5:00 PM only.",
+    "Mid-week cravings solved: specially priced Brioche Burger Combos, Shawarma Wraps, and Kids' Meals served fresh during daytime dine-in hours.",
   image: "/images/weekday-collection.jpg",
   createdAt: "",
 };
+
+const EASE_MODERN = [0.22, 1, 0.36, 1] as const;
 
 export default function Home() {
   const router = useRouter();
@@ -38,6 +43,16 @@ export default function Home() {
   const [selectedOfferPreview, setSelectedOfferPreview] = useState<Offer | null>(null);
   const [isOfferPaused, setIsOfferPaused] = useState<boolean>(false);
   const [isMapOpen, setIsMapOpen] = useState<boolean>(false);
+  const combosScrollRef = useRef<HTMLDivElement>(null);
+
+  const scrollCombos = (dir: "left" | "right") => {
+    if (!combosScrollRef.current) return;
+    const step = combosScrollRef.current.clientWidth * 0.78;
+    combosScrollRef.current.scrollBy({
+      left: dir === "left" ? -step : step,
+      behavior: "smooth",
+    });
+  };
 
   const totalItemCount = useMemo(
     () => MENU_CATEGORIES.reduce((acc, cat) => acc + cat.items.length, 0),
@@ -61,7 +76,7 @@ export default function Home() {
   }, []);
 
   const getWhatsAppOfferUrl = (offerTitle: string) => {
-    const text = `Hi Café 7, I would like to claim the ${offerTitle} offer.`;
+    const text = `Hi Café 7, I'd like to claim the "${offerTitle}" offer!`;
     return `https://wa.me/917200699989?text=${encodeURIComponent(text)}`;
   };
 
@@ -70,44 +85,407 @@ export default function Home() {
 
   return (
     <>
-      {/* 1. Featured Hero Carousel */}
+      {/* 1. Inverted Split Hero Bento Showcase (Visual Stage Left / Copy Right) */}
       <HeroCarousel
         totalItemCount={totalItemCount}
         onOrderOnline={() => setIsCartOpen(true)}
         onExploreMenu={() => router.push("/menu")}
       />
 
-      {/* 2. Signature Plates & Live Offer Showcase */}
-      <section id="offers" className="scroll-mt-24 mb-12 sm:mb-16">
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.35fr] gap-6 sm:gap-8 lg:gap-10 items-center">
-          {/* Left Info Column */}
+      {/* 2. Signature Meal Pairings (Moved to #2 Position Right Under Hero) */}
+      <section id="home-combos-section" className="scroll-mt-24 mb-12 sm:mb-20">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.05 }}
+          transition={{ duration: 0.5, ease: EASE_MODERN }}
+          className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-black/10 pb-4 mb-6 sm:mb-8 gap-3"
+        >
+          <div>
+            <span className="editorial-index-tag block mb-1">MEAL UPGRADES</span>
+            <h2 className="font-serif text-2xl sm:text-[2.35rem] font-extrabold text-[#171311] leading-tight">
+              Pair Any <em className="not-italic text-[#E85D2A]">Burger or Wrap</em>
+            </h2>
+            <p className="text-xs sm:text-[0.92rem] text-[#4E453F] mt-1">
+              Complete your plate with golden seasoned fries and an ice-cold drink for one crisp price.
+            </p>
+          </div>
+          <div className="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto">
+            <span className="category-header-count">
+              3 Pairings Available
+            </span>
+            <div className="flex items-center gap-1.5 lg:hidden">
+              <button
+                type="button"
+                onClick={() => scrollCombos("left")}
+                className="w-8 h-8 rounded-full bg-[#ECE7DF] hover:bg-[#171311] text-[#171311] hover:text-white border border-black/10 flex items-center justify-center transition cursor-pointer active:scale-95"
+                aria-label="Scroll pairings left"
+                title="Scroll left"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollCombos("right")}
+                className="w-8 h-8 rounded-full bg-[#E85D2A] hover:bg-[#CC4A1B] text-white flex items-center justify-center transition shadow-xs cursor-pointer active:scale-95"
+                aria-label="Scroll pairings right"
+                title="Scroll right"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        </motion.div>
+
+        <div
+          ref={combosScrollRef}
+          className="flex gap-4 sm:gap-6 overflow-x-auto pt-1 pb-4 px-2 -mx-2 scroll-smooth snap-x snap-mandatory"
+          style={{ scrollbarWidth: "thin" }}
+        >
+          {[
+            {
+              name: "Fries + Any Soft Drink",
+              badge: "CLASSIC DUO",
+              img: "/images/items/combo-fries-soft-drink-v2.webp",
+              desc: "Crisp salted skin-on fries alongside your go-to chilled fizz when paired with any burger or wrap.",
+            },
+            {
+              name: "Fries + Any Refreshers",
+              badge: "FAN FAVORITE",
+              img: "/images/items/combo-fries-refreshers.png",
+              desc: "Double crunch fries teamed up with any house sparkling refresher to cut through the heat.",
+            },
+            {
+              name: "Fries + Lemonade",
+              badge: "CITRUS LIFT",
+              img: "/images/items/combo-fries-lemonade.png",
+              desc: "Golden crisp fries poured beside a fresh-squeezed zesty lemonade on any burger or wrap order.",
+            },
+          ].map((combo, idx) => (
+            <motion.div
+              key={combo.name}
+              initial={{ opacity: 0, y: 22, scale: 0.96 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.05 }}
+              transition={{ type: "spring", stiffness: 260, damping: 24, delay: idx * 0.07 }}
+              whileHover={{ y: -6, scale: 1.01 }}
+              className="combo-showcase-card w-[78vw] max-w-[310px] sm:w-[340px] lg:w-[calc((100%-3rem)/3)] lg:min-w-[320px] shrink-0 snap-start"
+            >
+              <div className="relative rounded-[20px] overflow-hidden aspect-[4/3] mb-4 bg-[#FAF9F6] border border-black/5">
+                <div className="absolute top-3 left-3 z-10 flex items-center gap-1.5">
+                  <span className="dietary-tag veg" title="Vegetarian" />
+                  <span className="bg-[#171311] text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full tracking-[0.06em] uppercase shadow-sm">
+                    {combo.badge}
+                  </span>
+                </div>
+                <img
+                  src={combo.img}
+                  alt={combo.name}
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+
+              <div className="flex flex-col flex-1">
+                <h3 className="font-serif text-xl font-bold text-[#171311] mb-1.5">
+                  {combo.name}
+                </h3>
+                <p className="text-[0.86rem] text-[#4E453F] leading-relaxed mb-5 flex-1">
+                  {combo.desc}
+                </p>
+                <motion.button
+                  type="button"
+                  whileTap={{ scale: 0.97 }}
+                  onClick={() => router.push("/menu?category=burgers")}
+                  className="w-full py-3 px-4 rounded-full bg-[#ECE7DF] hover:bg-[#E85D2A] text-[#171311] hover:text-white text-[0.83rem] font-bold transition cursor-pointer flex items-center justify-center gap-1.5"
+                >
+                  <span>Build with a Burger or Wrap</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </motion.button>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* 3. Visit Our Valasaravakkam Table (Moved Up + Inverted Column Sides) */}
+      <motion.section
+        id="contact-section"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.05 }}
+        transition={{ duration: 0.55, ease: EASE_MODERN }}
+        className="scroll-mt-24"
+      >
+        <div className="location-contact-section">
+          {/* Dark Obsidian Hours & Quick Service Block on LEFT */}
+          <motion.div
+            initial={{ opacity: 0, x: -24, scale: 0.97 }}
+            whileInView={{ opacity: 1, x: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ type: "spring", stiffness: 240, damping: 24, delay: 0.05 }}
+            className="bg-[#171311] text-white rounded-[24px] p-6 sm:p-8 flex flex-col justify-between gap-5 shadow-[0_18px_40px_rgba(23,19,17,0.2)]"
+          >
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 text-[#34D399] rounded-full text-[11px] font-bold mb-4">
+                <span className="beacon-dot" />
+                <span>Kitchen Firing Now</span>
+              </div>
+              <h4 className="font-serif text-xl sm:text-2xl font-bold text-white mb-2">
+                Serving Daily
+              </h4>
+              <p className="text-sm text-[#B8AEA4]">
+                Every day of the week:{" "}
+                <strong className="text-white block text-base mt-1">
+                  10:00 AM – 10:00 PM
+                </strong>
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-2 pt-3 border-t border-white/10">
+              <span className="bg-[#1E7F5C] text-white text-[10px] font-extrabold uppercase tracking-[0.08em] px-3 py-1.5 rounded-full">
+                Dine-In
+              </span>
+              <span className="bg-white/10 text-white text-[10px] font-extrabold uppercase tracking-[0.08em] px-3 py-1.5 rounded-full">
+                Takeaway
+              </span>
+              <span className="bg-[#E85D2A] text-white text-[10px] font-extrabold uppercase tracking-[0.08em] px-3 py-1.5 rounded-full">
+                Swiggy &amp; Zomato
+              </span>
+            </div>
+          </motion.div>
+
+          {/* Address & Contact Controls on RIGHT */}
+          <motion.div
+            initial={{ opacity: 0, x: 24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ type: "spring", stiffness: 240, damping: 24, delay: 0.08 }}
+          >
+            <span className="section-tag">Neighborhood Spot • Chennai</span>
+            <h3 className="font-serif text-2xl sm:text-[2.15rem] text-[#171311] mb-3 leading-tight">
+              Swing By Our <em className="not-italic text-[#E85D2A]">Valasaravakkam Kitchen</em>
+            </h3>
+
+            <p className="text-sm sm:text-[0.96rem] text-[#4E453F] leading-[1.65] mb-6">
+              Drop in for hot-off-the-grill plates, pick up fresh counter orders on your commute, or tap delivery to your doorstep:
+              <span className="flex items-start gap-2 mt-3 font-semibold text-[#171311]">
+                <MapPin className="w-4 h-4 text-[#E85D2A] shrink-0 mt-1" />
+                <span>74, Radha Ave Main Rd, Velan Nagar, Valasaravakkam, Chennai 600087</span>
+              </span>
+            </p>
+
+            <div className="grid grid-cols-1 sm:flex sm:flex-wrap gap-3">
+              <motion.a
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.97 }}
+                href="tel:+917200699989"
+                className="btn-editorial-primary py-3 px-5 justify-center"
+              >
+                <Phone className="w-4 h-4" />
+                <span>Call +91 72006 99989</span>
+              </motion.a>
+              <motion.button
+                type="button"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.97 }}
+                onClick={() => setIsMapOpen((prev) => !prev)}
+                className="btn-editorial-secondary py-3 px-5 justify-center"
+              >
+                <span>{isMapOpen ? "Close Interactive Map" : "Open Map Directions"}</span>
+              </motion.button>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Expandable Map Embed */}
+        <AnimatePresence>
+          {isMapOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0, y: -12 }}
+              animate={{ opacity: 1, height: "auto", y: 0 }}
+              exit={{ opacity: 0, height: 0, y: -12 }}
+              transition={{ duration: 0.35, ease: EASE_MODERN }}
+              className="-mt-4 sm:-mt-8 mb-12 sm:mb-16 overflow-hidden rounded-[26px] border border-black/10 bg-white p-2.5 shadow-[0_14px_34px_rgba(23,19,17,0.1)]"
+            >
+              <div className="flex items-center justify-between px-4 py-2.5 border-b border-black/8">
+                <span className="font-serif font-bold text-[#171311] text-sm sm:text-base">
+                  Café 7 — Valasaravakkam, Chennai
+                </span>
+                <a
+                  href="https://maps.app.goo.gl/2rdQ6sEXDj48jW5s9"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-bold text-[#E85D2A] hover:underline flex items-center gap-1"
+                >
+                  <span>Directions in Google Maps</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+              <iframe
+                src="https://www.google.com/maps?q=74,%20Radha%20Ave%20Main%20Rd,%20Velan%20Nagar,%20Valasaravakkam,%20Chennai,%20Tamil%20Nadu%20600087&output=embed"
+                title="Café 7 location"
+                className="h-[300px] sm:h-[360px] w-full rounded-[18px] border-0 mt-2"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.section>
+
+      {/* 4. The Craft Story — Inverted Columns (Copy Left / Dark Stage Right) */}
+      <section
+        id="about-section"
+        className="scroll-mt-24 mb-10 sm:mb-16 grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-10 lg:gap-14 items-center"
+      >
+        {/* Left Copy Column (Swapped from Right!) */}
+        <div className="order-2 lg:order-1">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ duration: 0.5, ease: EASE_MODERN }}
+          >
+            <span className="section-tag">The Café 7 Way</span>
+            <h2 className="font-serif text-2xl sm:text-[2.65rem] font-extrabold text-[#171311] leading-[1.12] mb-4">
+              Hot Off the Grill.{" "}
+              <em className="not-italic text-[#E85D2A]">Zero Shortcuts</em>.
+            </h2>
+            <p className="text-sm sm:text-base text-[#4E453F] leading-[1.68] mb-5">
+              Born in Valasaravakkam, Café 7 pairs warm buttered brioche, crisp-coated chicken, and double-shot barista espresso—always made the instant your ticket hits our kitchen.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ duration: 0.55, delay: 0.06, ease: EASE_MODERN }}
+            className="manifesto-quote-card"
+          >
+            <em className="font-serif text-base sm:text-[1.1rem] text-[#171311] not-italic leading-[1.55] block">
+              &ldquo;Great comfort food never needs gimmicks—just honest seasoning, clean prep, and temperature-perfect serving every single time.&rdquo;
+            </em>
+          </motion.div>
+
+          <div className="flex flex-col gap-3 mb-7">
+            {[
+              "Cooked strictly to order — zero pre-fried holding trays",
+              "House-whisked sauces, bold spices & toasted brioche buns",
+              "Spotless counter prep from morning espresso to late-night crunch",
+            ].map((point, idx) => (
+              <motion.div
+                key={point}
+                initial={{ opacity: 0, x: -16 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.05 }}
+                transition={{ duration: 0.4, delay: 0.08 + idx * 0.06, ease: EASE_MODERN }}
+                className="flex items-center gap-3 text-sm sm:text-[0.94rem] text-[#171311] font-medium"
+              >
+                <motion.span
+                  initial={{ scale: 0.5 }}
+                  whileInView={{ scale: 1 }}
+                  viewport={{ once: true, amount: 0.05 }}
+                  transition={{ type: "spring", stiffness: 420, damping: 18, delay: 0.12 + idx * 0.06 }}
+                  className="w-5 h-5 rounded-full bg-[#1E7F5C]/15 text-[#1E7F5C] font-extrabold text-xs flex items-center justify-center shrink-0"
+                >
+                  ✓
+                </motion.span>
+                <span>{point}</span>
+              </motion.div>
+            ))}
+          </div>
+
+          <motion.button
+            type="button"
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ duration: 0.4, delay: 0.18, ease: EASE_MODERN }}
+            whileHover={{ y: -2 }}
+            whileTap={{ scale: 0.97 }}
+            onClick={() => router.push("/menu")}
+            className="btn-editorial-primary py-3 px-6 inline-flex w-full sm:w-auto justify-center"
+          >
+            <span>See All {totalItemCount} Menu Creations</span>
+            <ArrowRight className="w-4 h-4" />
+          </motion.button>
+        </div>
+
+        {/* Right Image Stage (Swapped from Left!) */}
+        <motion.div
+          initial={{ opacity: 0, y: 20, scale: 0.96 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 0.05 }}
+          transition={{ duration: 0.6, ease: EASE_MODERN }}
+          className="manifesto-image-stage order-1 lg:order-2"
+        >
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-[#FF9D76] text-[11px] font-bold uppercase tracking-wider mb-3">
+            <Flame className="w-3.5 h-3.5" />
+            <span>Made When You Order</span>
+          </div>
+          <motion.img
+            initial={{ scale: 1.08 }}
+            whileInView={{ scale: 1 }}
+            animate={{ y: [0, -6, 0] }}
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{
+              scale: { duration: 0.8, ease: EASE_MODERN },
+              y: { duration: 4.2, repeat: Infinity, ease: "easeInOut" },
+            }}
+            src="/images/items/classic-big-crunch-burger.webp"
+            alt="Café 7 Signature Big Crunch Burger"
+            className="rounded-[20px] w-full object-contain max-h-[220px] sm:max-h-[340px] mx-auto drop-shadow-[0_18px_34px_rgba(0,0,0,0.45)]"
+          />
+        </motion.div>
+      </section>
+
+      {/* 5. Dark Obsidian Climax Band: Today's Kitchen Drops & Deals (#offers) */}
+      <motion.section
+        id="offers"
+        initial={{ opacity: 0, y: 22 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.05 }}
+        transition={{ duration: 0.55, ease: EASE_MODERN }}
+        className="scroll-mt-24 mb-8 sm:mb-12 rounded-[32px] bg-[#171311] text-white p-6 sm:p-10 lg:p-12 border border-white/10 shadow-[0_24px_60px_rgba(23,19,17,0.28)] relative overflow-hidden"
+      >
+        <motion.div
+          animate={{ scale: [1, 1.16, 1], opacity: [0.16, 0.26, 0.16] }}
+          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+          className="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#E85D2A] blur-3xl"
+        />
+
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[1fr_1.35fr] gap-7 sm:gap-10 items-center">
+          {/* Left Copy Column */}
           <div className="flex flex-col">
-            <div className="flex items-center gap-2.5 flex-wrap mb-2.5">
-              <span className="editorial-index-tag">OFFICIAL 2026 MENU</span>
+            <div className="flex items-center gap-2.5 flex-wrap mb-3">
+              <span className="editorial-index-tag">CURATED SPECIALS</span>
               <span className="live-offer-badge">
                 <span className="live-dot animate-pulse" />
                 {activeOfferList.length}{" "}
-                {activeOfferList.length === 1 ? "OFFER LIVE" : "OFFERS LIVE"}
+                {activeOfferList.length === 1 ? "DROP LIVE" : "DROPS LIVE"}
               </span>
             </div>
 
-            <h2 className="font-serif text-2xl sm:text-[2.25rem] font-bold text-[#9A6B14] leading-[1.15] mb-3">
-              Signature Plates &amp; <em className="not-italic text-[#D48006]">Pours</em>
+            <h2 className="font-serif text-2xl sm:text-[2.4rem] font-extrabold text-white leading-[1.12] mb-3">
+              Today&apos;s Kitchen <em className="not-italic text-[#FF8A50]">Drops</em>
             </h2>
 
-            <p className="text-sm sm:text-[0.95rem] text-[#111111] leading-relaxed max-w-[520px] mb-4 sm:mb-5">
-              Every dish on our menu is freshly prepared with verified prices and high-resolution photography straight from our kitchen and barista bar.
+            <p className="text-sm sm:text-[0.95rem] text-[#B8AEA4] leading-relaxed max-w-[500px] mb-6">
+              Limited-hour counter deals and weekday feast bundles crafted straight from our Valasaravakkam kitchen. Claim instantly or order on delivery apps.
             </p>
 
             <div>
-              <button
+              <motion.button
                 type="button"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.97 }}
                 onClick={() => router.push("/menu")}
-                className="btn-editorial-secondary py-2.5 px-5 text-xs sm:text-sm w-full sm:w-auto justify-center"
+                className="inline-flex items-center justify-center gap-2 bg-white text-[#171311] hover:bg-[#E85D2A] hover:text-white font-bold text-xs sm:text-sm py-3 px-6 rounded-full transition cursor-pointer w-full sm:w-auto"
               >
-                <span>Browse Full Menu ({totalItemCount} Dishes)</span>
+                <span>Explore Full {totalItemCount}-Item Catalogue</span>
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </motion.button>
             </div>
           </div>
 
@@ -118,9 +496,9 @@ export default function Home() {
             className="flex flex-col"
           >
             {activeOfferList.length > 1 && (
-              <div className="flex items-center justify-between mb-2.5 px-1">
-                <span className="text-xs font-bold text-[#9A6B14]">
-                  Offer {(activeOfferIndex % activeOfferList.length) + 1} of{" "}
+              <div className="flex items-center justify-between mb-3 px-1">
+                <span className="text-xs font-bold text-[#D7CFC6]">
+                  Drop {(activeOfferIndex % activeOfferList.length) + 1} of{" "}
                   {activeOfferList.length}
                 </span>
                 <div className="flex items-center gap-1.5">
@@ -132,7 +510,7 @@ export default function Home() {
                           (prev - 1 + activeOfferList.length) % activeOfferList.length
                       )
                     }
-                    className="p-1.5 rounded-full bg-[#F3E6C4] border border-[#C9A24B] text-[#9A6B14] hover:bg-[#D48006] hover:text-white cursor-pointer transition"
+                    className="p-1.5 rounded-full bg-white/10 border border-white/15 text-white hover:bg-[#E85D2A] cursor-pointer transition"
                     aria-label="Previous offer"
                   >
                     <ChevronLeft className="w-3.5 h-3.5" />
@@ -142,7 +520,7 @@ export default function Home() {
                     onClick={() =>
                       setActiveOfferIndex((prev) => (prev + 1) % activeOfferList.length)
                     }
-                    className="p-1.5 rounded-full bg-[#F3E6C4] border border-[#C9A24B] text-[#9A6B14] hover:bg-[#D48006] hover:text-white cursor-pointer transition"
+                    className="p-1.5 rounded-full bg-white/10 border border-white/15 text-white hover:bg-[#E85D2A] cursor-pointer transition"
                     aria-label="Next offer"
                   >
                     <ChevronRight className="w-3.5 h-3.5" />
@@ -151,63 +529,93 @@ export default function Home() {
               </div>
             )}
 
-            {currentOffer && (
-              <div className="weekday-offer-card">
+            <AnimatePresence mode="wait">
+              {currentOffer && (
+                <motion.div
+                  key={currentOffer.id}
+                  initial={{ opacity: 0, x: 24, scale: 0.98 }}
+                  animate={{ opacity: 1, x: 0, scale: 1 }}
+                  exit={{ opacity: 0, x: -24, scale: 0.98 }}
+                  transition={{ duration: 0.35, ease: EASE_MODERN }}
+                  className="weekday-offer-card"
+                >
                 <div
                   onClick={() => setSelectedOfferPreview(currentOffer)}
-                  className="relative rounded-[14px] overflow-hidden h-[200px] sm:h-auto sm:aspect-[4/5] cursor-pointer bg-[#FFF8E1] shadow-[0_4px_12px_rgba(169,116,28,0.12)] group"
-                  title="Click to view full offer poster"
+                  className="relative rounded-[16px] overflow-hidden h-[200px] sm:h-auto sm:aspect-[4/5] cursor-pointer bg-[#241D1A] border border-white/15 group"
+                  title="Click to inspect full drop poster"
                 >
                   <img
                     src={currentOffer.image}
                     alt={currentOffer.title}
                     className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
                   />
-                  <span className="absolute top-2 left-2 bg-[#E11D48] text-white text-[9px] font-extrabold tracking-[0.05em] px-2 py-1 rounded uppercase shadow-sm">
+                  <span className="absolute top-2.5 left-2.5 bg-[#E85D2A] text-white text-[9px] font-extrabold tracking-[0.06em] px-2.5 py-1 rounded-full uppercase shadow-sm">
                     {currentOffer.badge || "WEEKDAY EXCLUSIVE"}
                   </span>
                 </div>
 
                 <div className="flex flex-col">
-                  <div className="flex items-center gap-2.5 flex-wrap mb-1.5">
-                    <span className="bg-[#FFF1E6] text-[#9A6B14] text-[10px] sm:text-[11px] font-extrabold px-2 py-0.5 rounded uppercase tracking-[0.04em]">
-                      SPECIAL OFFER
+                  <div className="flex items-center gap-2.5 flex-wrap mb-2">
+                    <span className="bg-white/10 text-[#FF9D76] text-[10px] sm:text-[11px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-[0.05em]">
+                      SPECIAL DROP
                     </span>
                     {currentOffer.validTill && (
-                      <span className="inline-flex items-center gap-1 text-[11px] sm:text-xs text-[#26221D] font-medium">
-                        <Clock className="w-3.5 h-3.5 text-[#9A6B14]" />
+                      <span className="inline-flex items-center gap-1 text-[11px] sm:text-xs text-[#D7CFC6] font-medium">
+                        <Clock className="w-3.5 h-3.5 text-[#FF8A50]" />
                         <span>{currentOffer.validTill}</span>
                       </span>
                     )}
                   </div>
 
-                  <h3 className="font-serif text-lg sm:text-xl font-bold text-[#9A6B14] mb-1.5 leading-snug">
+                  <h3 className="font-serif text-lg sm:text-2xl font-bold text-white mb-2 leading-snug">
                     {currentOffer.title}
                   </h3>
 
-                  <p className="text-xs sm:text-[0.85rem] text-[#111111] leading-relaxed mb-4 line-clamp-3">
+                  <p className="text-xs sm:text-[0.86rem] text-[#B8AEA4] leading-relaxed mb-5 line-clamp-3">
                     {currentOffer.description}
                   </p>
 
-                  <div className="flex items-center gap-2.5 flex-wrap">
+                  <div className="flex items-center gap-2 flex-wrap">
                     <a
                       href={getWhatsAppOfferUrl(currentOffer.title)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 bg-[#059669] hover:bg-[#047857] text-white px-4 py-2.5 rounded-full text-xs sm:text-[0.85rem] font-bold transition shadow-[0_4px_12px_rgba(5,150,105,0.25)] whitespace-nowrap"
+                      className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 bg-[#1E7F5C] hover:bg-[#176649] text-white px-4 py-2.5 rounded-full text-xs font-bold transition shadow-sm whitespace-nowrap"
                     >
-                      <MessageCircle className="w-4 h-4 shrink-0" />
+                      <MessageCircle className="w-3.5 h-3.5 shrink-0" />
                       <span>Claim on WhatsApp</span>
                     </a>
 
                     <button
                       type="button"
                       onClick={() => setSelectedOfferPreview(currentOffer)}
-                      className="inline-flex items-center justify-center gap-1.5 bg-[#F3E6C4] hover:bg-[#D48006] text-[#9A6B14] hover:text-white border-[1.5px] border-[#D8A858] hover:border-[#D48006] px-4 py-2.5 rounded-full text-xs sm:text-[0.85rem] font-bold transition cursor-pointer shadow-[0_4px_12px_rgba(169,116,28,0.2)]"
+                      className="inline-flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white text-white hover:text-[#171311] border border-white/20 px-4 py-2.5 rounded-full text-xs font-bold transition cursor-pointer"
                     >
-                      <Eye className="w-4 h-4" />
-                      <span>View</span>
+                      <Eye className="w-3.5 h-3.5" />
+                      <span>Poster</span>
                     </button>
+
+                    <a
+                      href="https://www.swiggy.com/city/chennai/cafe-7-porur-rest1425555"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-1 bg-[#FC8019] hover:bg-[#E66F0C] text-white px-3.5 py-2.5 rounded-full text-xs font-bold transition"
+                      title="Order on Swiggy"
+                      aria-label="Order on Swiggy"
+                    >
+                      <span>Swiggy</span>
+                    </a>
+
+                    <a
+                      href="https://www.zomato.com/chennai/cafe-7-valasaravakkam/order"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-1 bg-[#E23744] hover:bg-[#C82333] text-white px-3.5 py-2.5 rounded-full text-xs font-bold transition"
+                      title="Order on Zomato"
+                      aria-label="Order on Zomato"
+                    >
+                      <span>Zomato</span>
+                    </a>
 
                     {isAdminLoggedIn &&
                       currentOffer.id !== "weekday-collection-default" && (
@@ -217,7 +625,7 @@ export default function Home() {
                             await deleteOfferFromServer(currentOffer.id);
                             refreshOffers();
                           }}
-                          className="p-2 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-600 transition ml-auto cursor-pointer"
+                          className="p-2 rounded-full bg-rose-500/20 hover:bg-rose-500 text-rose-200 hover:text-white transition ml-auto cursor-pointer"
                           title="Delete this offer"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -225,262 +633,98 @@ export default function Home() {
                       )}
                   </div>
                 </div>
-              </div>
-            )}
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         </div>
-      </section>
+      </motion.section>
 
-      {/* 3. About Café 7 Highlight Section (The Kitchen Manifesto) */}
-      <section
-        id="about-section"
-        className="scroll-mt-24 mb-12 sm:mb-20 grid grid-cols-1 lg:grid-cols-2 gap-7 sm:gap-10 lg:gap-14 items-center"
-      >
-        <div className="manifesto-image-stage">
-          <img
-            src="/images/items/classic-big-crunch-burger.webp"
-            alt="Café 7 Kitchen Craft"
-            className="rounded-[20px] w-full object-contain max-h-[210px] sm:max-h-[350px] mx-auto drop-shadow-[0_12px_24px_rgba(27,42,30,0.12)]"
-          />
-        </div>
-
-        <div>
-          <span className="section-tag">The Kitchen Manifesto</span>
-          <h2 className="font-serif text-2xl sm:text-[2.75rem] font-bold text-[#9A6B14] leading-[1.15] mb-3.5 sm:mb-4">
-            Freshly Crafted. Served with{" "}
-            <em className="not-italic text-[#D48006]">Care</em>.
-          </h2>
-          <p className="text-sm sm:text-base text-[#111111] leading-[1.65] mb-4 sm:mb-5">
-            Located in the heart of Valasaravakkam, Chennai, Café 7 is dedicated to bringing you gourmet comfort food prepared with integrity. We believe great food starts with authentic recipes, freshly baked brioche buns, tender meats, and real fruit purees.
-          </p>
-          <div className="manifesto-quote-card">
-            <em className="font-serif text-base sm:text-[1.125rem] text-[#26221D] not-italic leading-[1.55] block">
-              &ldquo;We believe that comfort food deserves the same dedication, attention to detail, and quality sourcing as fine dining.&rdquo;
-            </em>
-          </div>
-          <div className="flex flex-col gap-2.5 sm:gap-3 mb-6 sm:mb-7">
-            <div className="flex items-center gap-2.5 text-sm sm:text-[0.925rem] text-[#111111] font-medium">
-              <span className="text-[#D48006] font-extrabold">✓</span>
-              <span>100% Freshly prepared on order — never pre-cooked</span>
-            </div>
-            <div className="flex items-center gap-2.5 text-sm sm:text-[0.925rem] text-[#111111] font-medium">
-              <span className="text-[#D48006] font-extrabold">✓</span>
-              <span>Signature house sauces &amp; artisanal brioche buns</span>
-            </div>
-            <div className="flex items-center gap-2.5 text-sm sm:text-[0.925rem] text-[#111111] font-medium">
-              <span className="text-[#D48006] font-extrabold">✓</span>
-              <span>Strict hygienic food handling &amp; spotless kitchen standards</span>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={() => router.push("/menu")}
-            className="btn-editorial-primary py-3 px-6 inline-flex w-full sm:w-auto justify-center"
+      {/* Offer Poster Lightbox Modal */}
+      <AnimatePresence>
+        {selectedOfferPreview && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22 }}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 backdrop-blur-md p-4 overflow-y-auto"
+            onClick={() => setSelectedOfferPreview(null)}
           >
-            <span>Explore Our {totalItemCount} Menu Dishes</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
-        </div>
-      </section>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.93, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 12 }}
+              transition={{ type: "spring", stiffness: 320, damping: 28 }}
+              className="relative max-w-[480px] w-full bg-[#FAF8F5] border border-black/10 rounded-[28px] p-6 shadow-[0_24px_60px_rgba(0,0,0,0.5)] my-auto"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                onClick={() => setSelectedOfferPreview(null)}
+                className="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#ECE7DF] text-[#171311] hover:bg-[#E85D2A] hover:text-white flex items-center justify-center cursor-pointer transition z-10"
+                aria-label="Close offer modal"
+              >
+                <X className="w-4 h-4" />
+              </button>
 
-      {/* 4. Signature Combos Section */}
-      <section id="home-combos-section" className="mb-12 sm:mb-20">
-        <div className="flex items-end justify-between border-b border-[rgba(169,116,28,0.12)] pb-3 mb-6 sm:mb-8 gap-3 flex-wrap">
-          <div>
-            <h2 className="font-serif text-2xl sm:text-[2.2rem] font-bold text-[#9A6B14] mb-1 leading-tight">
-              Combos
-            </h2>
-            <p className="text-xs sm:text-[0.88rem] text-[#111111] m-0">
-              Value combos available exclusively when you order any burger or wrap
-            </p>
-          </div>
-          <span className="category-header-count">3 items</span>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
-          {[
-            {
-              name: "Fries + Any Soft Drink",
-              badge: "COMBO VALUE",
-              img: "/images/items/combo-fries-soft-drink-v2.webp",
-              desc: "Golden crispy fries paired with your choice of chilled soft drink. Available with burger or wrap.",
-            },
-            {
-              name: "Fries + Any Refreshers",
-              badge: "BEST PAIRING",
-              img: "/images/items/combo-fries-refreshers.png",
-              desc: "Golden crispy fries paired with any artisanal sparkling refresher. Available with burger or wrap.",
-            },
-            {
-              name: "Fries + Lemonade",
-              badge: "THIRST QUENCHER",
-              img: "/images/items/combo-fries-lemonade.png",
-              desc: "Golden crispy fries paired with a chilled zesty lemonade. Available with burger or wrap.",
-            },
-          ].map((combo) => (
-            <div key={combo.name} className="combo-showcase-card">
-              <div className="relative rounded-[20px] overflow-hidden aspect-[4/3] mb-4 bg-[#FBF6EA]">
-                <span className="dietary-tag veg absolute top-3 left-3 z-10" title="Vegetarian" />
-                <span className="absolute top-3 right-3 z-10 bg-[#F3E6C4] border border-[rgba(216,168,88,0.3)] text-[#9A6B14] text-[10px] font-extrabold px-2.5 py-1 rounded-[6px] tracking-[0.05em] uppercase shadow-md">
-                  {combo.badge}
+              <div className="mb-3 pr-10">
+                <span className="inline-block text-[11px] font-extrabold text-[#E85D2A] tracking-[0.1em] uppercase mb-1">
+                  {selectedOfferPreview.badge || "WEEKDAY EXCLUSIVE"}
                 </span>
+                <h3 className="font-serif text-[1.4rem] font-bold text-[#171311] leading-snug">
+                  {selectedOfferPreview.title}
+                </h3>
+              </div>
+
+              <div className="rounded-[20px] overflow-hidden bg-[#ECE7DF] border border-black/10 shadow-sm mb-4 max-h-[50vh] flex items-center justify-center">
                 <img
-                  src={combo.img}
-                  alt={combo.name}
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                  src={selectedOfferPreview.image}
+                  alt={selectedOfferPreview.title}
+                  className="max-h-[50vh] w-auto max-w-full object-contain block"
                 />
               </div>
 
-              <div className="flex flex-col flex-1">
-                <h3 className="font-serif text-xl font-bold text-[#9A6B14] mb-1.5">
-                  {combo.name}
-                </h3>
-                <p className="text-[0.85rem] text-[#111111] leading-relaxed mb-5 flex-1">
-                  {combo.desc}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => router.push("/menu?category=burgers")}
-                  className="w-full py-3 px-4 rounded-full bg-[#F3E6C4] hover:bg-[#D48006] text-[#9A6B14] hover:text-white border border-[rgba(216,168,88,0.25)] hover:border-[#D48006] text-[0.825rem] font-bold transition shadow-xs hover:shadow-[0_4px_12px_rgba(212,128,6,0.35)] cursor-pointer flex items-center justify-center gap-1.5"
+              <p className="text-[0.84rem] text-[#4E453F] leading-relaxed mb-5">
+                {selectedOfferPreview.description}
+              </p>
+
+              <div className="flex flex-col gap-3">
+                <a
+                  href={getWhatsAppOfferUrl(selectedOfferPreview.title)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 w-full bg-[#1E7F5C] hover:bg-[#176649] text-white py-3.5 px-6 rounded-full text-[0.95rem] font-bold transition shadow-md"
                 >
-                  <span>Order with any Burger or Wrap →</span>
-                </button>
+                  <MessageCircle className="w-4 h-4" />
+                  <span>Claim Offer on WhatsApp</span>
+                </a>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <a
+                    href="https://www.swiggy.com/city/chennai/cafe-7-porur-rest1425555"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="py-3 px-4 rounded-full bg-[#FC8019] hover:bg-[#E66F0C] text-white text-sm font-bold flex items-center justify-center gap-2 shadow-sm transition"
+                  >
+                    <span>Order on Swiggy</span>
+                    <ExternalLink className="w-3.5 h-3.5 opacity-85" />
+                  </a>
+                  <a
+                    href="https://www.zomato.com/chennai/cafe-7-valasaravakkam/order"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="py-3 px-4 rounded-full bg-[#E23744] hover:bg-[#C82333] text-white text-sm font-bold flex items-center justify-center gap-2 shadow-sm transition"
+                  >
+                    <span>Order on Zomato</span>
+                    <ExternalLink className="w-3.5 h-3.5 opacity-85" />
+                  </a>
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 5. Location & Quick Contact Block */}
-      <section id="contact-section" className="scroll-mt-28">
-        <div className="location-contact-section">
-          <div>
-            <div className="flex items-center flex-wrap gap-2.5 mb-2">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#FFF8E1] border border-[rgba(22,163,74,0.25)] text-[#16A34A] rounded-full text-xs font-bold shadow-[0_2px_8px_rgba(169,116,28,0.06)]">
-                <span className="beacon-dot" />
-                <span>Open Today for Dine-in &amp; Delivery</span>
-              </div>
-              <span className="inline-flex items-center text-xs font-extrabold uppercase tracking-[0.14em] bg-[#F4EAD2] text-[#9A6B14] border border-[rgba(169,116,28,0.25)] px-3.5 py-1.5 rounded-full">
-                Find Us in Chennai
-              </span>
-            </div>
-
-            <h3 className="font-serif text-2xl sm:text-[2rem] text-[#9A6B14] mt-2 mb-3 tracking-[-0.01em] leading-tight">
-              Visit Our <em className="not-italic text-[#D48006]">Neighborhood Café</em>
-            </h3>
-
-            <p className="text-sm sm:text-[0.95rem] text-[#111111] leading-[1.6] mb-5 sm:mb-7">
-              <strong className="text-[#9A6B14]">Address:</strong> 74, Radha Ave Main Rd, Velan Nagar, Valasaravakkam, Chennai, Tamil Nadu 600087, India.
-            </p>
-
-            <div className="grid grid-cols-1 sm:flex gap-2.5 sm:gap-4">
-              <a href="tel:+917200699989" className="btn-editorial-primary py-3 px-5 justify-center">
-                <Phone className="w-4 h-4" />
-                <span>Call +91 72006 99989</span>
-              </a>
-              <button
-                type="button"
-                onClick={() => setIsMapOpen((prev) => !prev)}
-                className="btn-editorial-secondary py-3 px-5 justify-center"
-              >
-                <span>{isMapOpen ? "Hide Map" : "View Map & Hours"}</span>
-              </button>
-            </div>
-          </div>
-
-          <div className="bg-[#FBF6EA] rounded-[18px] sm:rounded-[20px] p-5 sm:p-7 border border-[rgba(169,116,28,0.12)] text-center shadow-[0_4px_16px_rgba(169,116,28,0.06)]">
-            <div className="font-serif text-lg sm:text-[1.35rem] font-bold text-[#9A6B14] mb-2 sm:mb-3">
-              Opening Hours
-            </div>
-            <div className="text-xs sm:text-sm text-[#111111] mb-4 sm:mb-5">
-              All days: <strong className="text-[#9A6B14]">10:00 AM – 10:00 PM</strong>
-            </div>
-            <span className="inline-block bg-[#059669] text-white text-[10px] font-extrabold uppercase tracking-[0.08em] px-3.5 py-1.5 rounded-full shadow-xs">
-              Dine-in • Takeaway • Delivery
-            </span>
-          </div>
-        </div>
-
-        {/* Expandable Map Embed */}
-        {isMapOpen && (
-          <div className="-mt-8 mb-16 overflow-hidden rounded-[28px] border border-[rgba(169,116,28,0.22)] bg-white p-2.5 shadow-[0_10px_30px_rgba(169,116,28,0.12)] animate-in fade-in duration-200">
-            <div className="flex items-center justify-between px-4 py-2.5 border-b border-[rgba(169,116,28,0.1)]">
-              <span className="font-serif font-bold text-[#9A6B14]">
-                Café 7 — Valasaravakkam, Chennai
-              </span>
-              <a
-                href="https://maps.app.goo.gl/2rdQ6sEXDj48jW5s9"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs font-bold text-[#D48006] hover:underline flex items-center gap-1"
-              >
-                <span>Open in Google Maps</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
-            </div>
-            <iframe
-              src="https://www.google.com/maps?q=74,%20Radha%20Ave%20Main%20Rd,%20Velan%20Nagar,%20Valasaravakkam,%20Chennai,%20Tamil%20Nadu%20600087&output=embed"
-              title="Café 7 location"
-              className="h-[360px] w-full rounded-[20px] border-0 mt-2"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-          </div>
+            </motion.div>
+          </motion.div>
         )}
-      </section>
-
-      {/* Offer Poster Lightbox Modal */}
-      {selectedOfferPreview && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[rgba(236,224,200,0.82)] backdrop-blur-md p-4 overflow-y-auto"
-          onClick={() => setSelectedOfferPreview(null)}
-        >
-          <div
-            className="relative max-w-[480px] w-full bg-white rounded-[28px] p-6 shadow-[0_20px_50px_rgba(0,0,0,0.5)] my-auto"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              onClick={() => setSelectedOfferPreview(null)}
-              className="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#F3E6C4] border border-[rgba(216,168,88,0.3)] text-[#9A6B14] hover:bg-[#D48006] hover:text-white flex items-center justify-center cursor-pointer transition z-10"
-              aria-label="Close offer modal"
-            >
-              <X className="w-4 h-4" />
-            </button>
-
-            <div className="mb-3 pr-10">
-              <span className="inline-block text-[11px] font-extrabold text-[#9A6B14] tracking-[0.08em] uppercase mb-1">
-                {selectedOfferPreview.badge || "WEEKDAY EXCLUSIVE"}
-              </span>
-              <h3 className="font-serif text-[1.35rem] font-bold text-[#9A6B14] leading-snug">
-                {selectedOfferPreview.title}
-              </h3>
-            </div>
-
-            <div className="rounded-[20px] overflow-hidden bg-[#F3E6C4] outline-1 outline-[#C9A24B] shadow-[0_8px_24px_rgba(47,38,34,0.15)] mb-4 max-h-[50vh] flex items-center justify-center">
-              <img
-                src={selectedOfferPreview.image}
-                alt={selectedOfferPreview.title}
-                className="max-h-[50vh] w-auto max-w-full object-contain block"
-              />
-            </div>
-
-            <p className="text-[0.825rem] text-[#111111] leading-relaxed mb-5">
-              {selectedOfferPreview.description}
-            </p>
-
-            <a
-              href={getWhatsAppOfferUrl(selectedOfferPreview.title)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 w-full bg-[#059669] hover:bg-[#047857] text-white py-3.5 px-6 rounded-full text-[0.95rem] font-bold transition shadow-[0_4px_14px_rgba(5,150,105,0.3)]"
-            >
-              <MessageCircle className="w-4 h-4" />
-              <span>Claim Offer on WhatsApp</span>
-            </a>
-          </div>
-        </div>
-      )}
+      </AnimatePresence>
     </>
   );
 }
