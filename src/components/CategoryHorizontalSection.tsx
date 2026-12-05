@@ -65,17 +65,17 @@ function CategoryHorizontalSection({
   return (
     <motion.div
       id={`cat-section-${category.id}`}
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: 0.05 }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
       className="scroll-mt-28"
       style={{ contentVisibility: "auto", containIntrinsicSize: "460px" }}
     >
-      {/* Category Header */}
+      {/* Badge Category Header */}
       <div className="category-section-header">
         <div className="flex items-center justify-between gap-2 sm:gap-3 w-full">
-          <h3 className="font-serif text-lg sm:text-[1.65rem] font-extrabold text-[#171311] leading-tight m-0 truncate">
+          <h3 className="font-serif text-lg sm:text-[1.65rem] font-extrabold text-[#111111] leading-tight m-0 truncate">
             {category.name}
           </h3>
 
@@ -92,8 +92,8 @@ function CategoryHorizontalSection({
                 disabled={!canScrollLeft}
                 className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full border transition flex items-center justify-center ${
                   canScrollLeft
-                    ? "bg-[#ECE7DF] border-black/10 text-[#171311] hover:bg-[#171311] hover:text-white cursor-pointer active:scale-95"
-                    : "bg-[#F6F4F0] border-black/5 text-[#171311]/25 cursor-not-allowed"
+                    ? "bg-[#F4E8C9] border-[#C9A24B] text-[#111111] hover:bg-[#111111] hover:text-[#F4D27B] cursor-pointer active:scale-95"
+                    : "bg-[#F7F1E2] border-black/8 text-[#111111]/25 cursor-not-allowed"
                 }`}
                 title="Scroll left"
                 aria-label={`Scroll ${category.name} left`}
@@ -106,8 +106,8 @@ function CategoryHorizontalSection({
                 disabled={!canScrollRight}
                 className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full border transition flex items-center justify-center ${
                   canScrollRight
-                    ? "bg-[#E85D2A] border-[#E85D2A] text-white hover:bg-[#CC4A1B] hover:border-[#CC4A1B] cursor-pointer shadow-xs active:scale-95"
-                    : "bg-[#F6F4F0] border-black/5 text-[#171311]/25 cursor-not-allowed"
+                    ? "bg-[#111111] border-[#C9A24B] text-[#F4D27B] hover:bg-[#9A6B14] hover:text-white cursor-pointer shadow-xs active:scale-95"
+                    : "bg-[#F7F1E2] border-black/8 text-[#111111]/25 cursor-not-allowed"
                 }`}
                 title="Scroll right"
                 aria-label={`Scroll ${category.name} right`}
@@ -119,19 +119,19 @@ function CategoryHorizontalSection({
         </div>
 
         {category.description && (
-          <p className="text-xs sm:text-[0.875rem] text-[#4E453F] leading-snug m-0">
+          <p className="text-xs sm:text-[0.875rem] text-[#5C4E3C] leading-snug m-0">
             {category.description}
           </p>
         )}
       </div>
 
-      {/* Right side horizontal scrolling container */}
+      {/* Horizontal Scroll Track */}
       <div className="relative group/scroller">
         {canScrollLeft && (
-          <div className="pointer-events-none absolute left-0 top-0 bottom-5 w-10 bg-gradient-to-r from-[#F6F4F0] to-transparent z-10" />
+          <div className="pointer-events-none absolute left-0 top-0 bottom-5 w-10 bg-gradient-to-r from-[#F7F1E2] to-transparent z-10" />
         )}
         {canScrollRight && (
-          <div className="pointer-events-none absolute right-0 top-0 bottom-5 w-10 bg-gradient-to-l from-[#F6F4F0] to-transparent z-10" />
+          <div className="pointer-events-none absolute right-0 top-0 bottom-5 w-10 bg-gradient-to-l from-[#F7F1E2] to-transparent z-10" />
         )}
 
         <div
@@ -149,13 +149,13 @@ function CategoryHorizontalSection({
               viewport={{ once: true, amount: 0.05 }}
               transition={{
                 duration: 0.38,
-                delay: Math.min(idx * 0.045, 0.22),
+                delay: Math.min(idx * 0.04, 0.2),
                 ease: [0.22, 1, 0.36, 1],
               }}
               className="product-card w-[76vw] max-w-[295px] sm:w-[310px] lg:w-[330px] shrink-0 snap-start group"
             >
               <div>
-                {/* Item Image with Top-Left Stacked Badges */}
+                {/* Item Image */}
                 <div
                   onClick={() => onPreviewItem(item)}
                   className="product-card-media"
@@ -167,7 +167,7 @@ function CategoryHorizontalSection({
                       title={item.isVeg ? "Vegetarian" : "Non-Vegetarian"}
                     />
                     {item.badge && (
-                      <span className="rounded-full bg-[#171311] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.05em] text-white shadow-xs whitespace-nowrap">
+                      <span className="rounded-full bg-[#111111] border border-[#C9A24B] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.05em] text-[#F4D27B] shadow-xs whitespace-nowrap">
                         {item.badge}
                       </span>
                     )}
@@ -178,7 +178,7 @@ function CategoryHorizontalSection({
                       </span>
                     )}
                     {item.pieces && (
-                      <span className="rounded-full bg-white text-[#171311] px-2.5 py-0.5 text-[10px] font-bold shadow-xs border border-black/10 whitespace-nowrap">
+                      <span className="rounded-full bg-white text-[#111111] px-2.5 py-0.5 text-[10px] font-bold shadow-xs border border-[#C9A24B]/50 whitespace-nowrap">
                         {item.pieces}
                       </span>
                     )}
@@ -190,11 +190,11 @@ function CategoryHorizontalSection({
                     fill
                     loading="lazy"
                     sizes="(max-width: 640px) 82vw, 330px"
+                    unoptimized={item.image.startsWith("data:")}
                     className="product-card-img p-3"
                   />
 
-                  {/* Hover quick view pill */}
-                  <div className="absolute bottom-3 right-3 bg-[#171311]/90 backdrop-blur-xs text-white text-[11px] font-semibold px-2.5 py-1 rounded-full flex items-center gap-1 opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-150">
+                  <div className="absolute bottom-3 right-3 bg-[#111111]/90 backdrop-blur-xs text-[#F4D27B] border border-[#C9A24B] text-[11px] font-semibold px-2.5 py-1 rounded-full flex items-center gap-1 opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-150">
                     <Eye className="w-3 h-3" />
                     <span>Inspect</span>
                   </div>
@@ -203,16 +203,16 @@ function CategoryHorizontalSection({
                 {/* Item Details */}
                 <div className="px-4 sm:px-5 pt-3.5 sm:pt-5 pb-2.5 sm:pb-3 flex-1 flex flex-col">
                   <div className="flex items-start justify-between gap-2 sm:gap-3 mb-1.5 sm:mb-2">
-                    <h4 className="font-serif text-[1.02rem] sm:text-[1.15rem] font-bold text-[#171311] leading-snug tracking-[-0.01em]">
+                    <h4 className="font-serif text-[1.02rem] sm:text-[1.15rem] font-bold text-[#111111] leading-snug tracking-[-0.01em]">
                       {item.name}
                     </h4>
-                    <span className="font-sans text-[1.1rem] sm:text-[1.25rem] font-extrabold text-[#E85D2A] whitespace-nowrap">
+                    <span className="font-sans text-[1.1rem] sm:text-[1.25rem] font-extrabold text-[#9A6B14] whitespace-nowrap">
                       ₹{item.price}
                     </span>
                   </div>
 
                   {item.description && (
-                    <p className="text-[0.78rem] sm:text-[0.825rem] leading-relaxed text-[#4E453F] line-clamp-2 mb-0.5 sm:mb-1">
+                    <p className="text-[0.78rem] sm:text-[0.825rem] leading-relaxed text-[#2A241D] line-clamp-2 mb-0.5 sm:mb-1">
                       {item.description}
                     </p>
                   )}
@@ -225,7 +225,7 @@ function CategoryHorizontalSection({
                   type="button"
                   whileTap={{ scale: 0.94 }}
                   onClick={() => onAddToCart(item)}
-                  className="flex-1 min-w-0 py-2 px-2.5 sm:px-3 rounded-full bg-[#171311] hover:bg-[#E85D2A] text-white text-xs sm:text-[0.8rem] font-bold transition flex items-center justify-center gap-1 cursor-pointer truncate"
+                  className="flex-1 min-w-0 py-2 px-2.5 sm:px-3 rounded-full bg-[#111111] hover:bg-[#9A6B14] text-[#F4D27B] hover:text-white border border-[#C9A24B] text-xs sm:text-[0.8rem] font-bold transition flex items-center justify-center gap-1 cursor-pointer truncate"
                   title={`Add ${item.name} to order`}
                 >
                   <Plus className="w-3.5 h-3.5 shrink-0" />

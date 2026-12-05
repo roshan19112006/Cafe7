@@ -595,17 +595,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         isVeg: true,
         image: "/images/items/spanish-latte.webp",
         badge: "Bestseller",
-        description: "Condensed milk base layered with espresso and textured milk for an ultra silky sweet finish."
-      },
-      {
-        id: "cf-8",
-        name: "Spanish Velvet Iced Latte",
-        category: "hot-cold-coffee",
-        price: 199,
-        isVeg: true,
-        image: "/images/items/spanish-velvet-ice-latte.webp",
-        badge: "Cold Signature",
-        description: "Chilled condensed milk espresso blend poured over ice with a rich velvety cascade."
+        description: "Condensed milk base layered with espresso and textured milk — available hot or iced."
       },
       {
         id: "cf-9",
@@ -946,21 +936,21 @@ export const MENU_CATEGORIES: MenuCategory[] = [
     items: [
       {
         id: "bv-1",
-        name: "Aquafina",
+        name: "Mineral Water (Small)",
         category: "beverages",
-        price: 20,
+        price: 10,
         isVeg: true,
         image: "/images/items/mineral-water.webp",
-        description: "Pure packaged chilled Aquafina drinking water."
+        description: "Pure chilled packaged small drinking water bottle."
       },
       {
         id: "bv-2",
-        name: "Tata Lyfe",
+        name: "Mineral Water (Large)",
         category: "beverages",
-        price: 50,
+        price: 20,
         isVeg: true,
         image: "/images/items/mineral-water-large.webp",
-        description: "Tata Lyfe+ premium alkaline packaged drinking water."
+        description: "Chilled 1-litre packaged mineral drinking water bottle."
       },
       {
         id: "bv-3",
@@ -969,7 +959,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         price: 60,
         isVeg: true,
         image: "/images/items/chilled-beverages.webp",
-        badge: "Chilled Cans",
+        badge: "Chilled",
         description: "Chilled aerated canned beverages (Pepsi, Black Pepsi, 7UP)."
       },
       {
@@ -985,9 +975,127 @@ export const MENU_CATEGORIES: MenuCategory[] = [
     ]
   },
   {
+    id: "ice-cream-delights",
+    name: "Ice Cream Delights",
+    description: "Sweet Moments, Made For You — indulgent 3-scoop artisanal sundae bowls",
+    items: [
+      {
+        id: "ic-1",
+        name: "Café 7 Affogato",
+        category: "ice-cream-delights",
+        price: 199,
+        isVeg: true,
+        image: "/images/items/dessert-affogato.webp",
+        badge: "Signature",
+        description: "3 scoops vanilla ice cream topped with a shot of rich espresso, chocolate sauce, chocolate chips & sliced almonds."
+      },
+      {
+        id: "ic-2",
+        name: "Choco Nut Crunch",
+        category: "ice-cream-delights",
+        price: 209,
+        isVeg: true,
+        image: "/images/items/dessert-choco-nut-crunch.webp",
+        badge: "Nutty Crunch",
+        description: "3 scoops chocolate ice cream loaded with chocolate syrup, chopped peanuts, sliced almonds & chocolate chips."
+      },
+      {
+        id: "ic-3",
+        name: "Caramel Crunch Sundae",
+        category: "ice-cream-delights",
+        price: 209,
+        isVeg: true,
+        image: "/images/items/dessert-caramel-crunch-sundae.webp",
+        description: "3 scoops vanilla ice cream drizzled with caramel, chocolate chips, chopped peanuts & sliced almonds."
+      },
+      {
+        id: "ic-4",
+        name: "Berry Bliss Sundae",
+        category: "ice-cream-delights",
+        price: 199,
+        isVeg: true,
+        image: "/images/items/dessert-berry-bliss-sundae.webp",
+        badge: "Berry Crush",
+        description: "3 scoops vanilla ice cream topped with blueberry / strawberry crush, chocolate chips & sliced almonds."
+      },
+      {
+        id: "ic-5",
+        name: "Mango Delight Sundae",
+        category: "ice-cream-delights",
+        price: 199,
+        isVeg: true,
+        image: "/images/items/dessert-mango-delight-sundae.webp",
+        description: "3 scoops vanilla ice cream topped with mango crush, chocolate chips & sliced almonds."
+      }
+    ]
+  },
+  {
+    id: "brownie-sundaes",
+    name: "Brownie Sundaes",
+    description: "Warm fudgy chocolate brownies topped with vanilla ice cream & syrups",
+    items: [
+      {
+        id: "bs-1",
+        name: "Brownie Sundae",
+        category: "brownie-sundaes",
+        price: 149,
+        isVeg: true,
+        image: "/images/items/dessert-brownie-sundae.webp",
+        badge: "Popular",
+        description: "Warm chocolate brownie served with vanilla ice cream, chocolate syrup & chocolate chips."
+      },
+      {
+        id: "bs-2",
+        name: "Walnut Brownie Sundae",
+        category: "brownie-sundaes",
+        price: 169,
+        isVeg: true,
+        image: "/images/items/dessert-walnut-brownie-sundae.webp",
+        badge: "Warm Fudge",
+        description: "Warm walnut brownie served with vanilla ice cream, caramel drizzle & crunchy walnuts."
+      }
+    ]
+  },
+  {
+    id: "cheesecake-bites",
+    name: "Cheesecake Bites",
+    description: "Rich velvety baked cheesecakes finished with fruit & caramel toppings",
+    items: [
+      {
+        id: "cc-1",
+        name: "Strawberry Cheesecake Bite",
+        category: "cheesecake-bites",
+        price: 159,
+        isVeg: true,
+        image: "/images/items/dessert-strawberry-cheesecake.webp",
+        badge: "Best Seller",
+        description: "Creamy cheesecake topped with strawberry crush."
+      },
+      {
+        id: "cc-2",
+        name: "Caramel Cheesecake Bite",
+        category: "cheesecake-bites",
+        price: 159,
+        isVeg: true,
+        image: "/images/items/dessert-caramel-cheesecake.webp",
+        description: "Creamy cheesecake topped with caramel & crunchy nuts."
+      },
+      {
+        id: "cc-3",
+        name: "Blueberry Cheesecake Bite",
+        category: "cheesecake-bites",
+        price: 169,
+        isVeg: true,
+        image: "/images/items/dessert-blueberry-cheesecake.webp",
+        badge: "Indulgent",
+        description: "Creamy cheesecake topped with blueberry crush."
+      }
+    ]
+  },
+  {
     id: "combos",
     name: "Combos",
-    description: "Value combos available exclusively when you order any burger or wrap",
+    description: "Combos are available only when you order burger or wrap",
     items: [
       {
         id: "co-1",
@@ -997,7 +1105,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         isVeg: true,
         image: "/images/items/combo-fries-soft-drink.webp",
         badge: "Combo Value",
-        description: "Golden crispy fries paired with your choice of chilled soft drink. Available with burger or wrap."
+        description: "Golden crispy fries paired with your choice of chilled soft drink. Available only when you order burger or wrap."
       },
       {
         id: "co-2",
@@ -1007,7 +1115,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         isVeg: true,
         image: "/images/items/combo-fries-refreshers.webp",
         badge: "Best Pairing",
-        description: "Golden crispy fries paired with any artisanal sparkling refresher. Available with burger or wrap."
+        description: "Golden crispy fries paired with any artisanal sparkling refresher. Available only when you order burger or wrap."
       },
       {
         id: "co-3",
@@ -1017,7 +1125,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         isVeg: true,
         image: "/images/items/combo-fries-lemonade.webp",
         badge: "Thirst Quencher",
-        description: "Golden crispy fries paired with a chilled zesty lemonade. Available with burger or wrap."
+        description: "Golden crispy fries paired with a chilled zesty lemonade. Available only when you order burger or wrap."
       }
     ]
   }

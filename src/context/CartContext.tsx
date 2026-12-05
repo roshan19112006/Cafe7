@@ -8,13 +8,28 @@ import React, {
   useEffect,
   useCallback,
 } from "react";
-import { MenuItem } from "@/data/menu";
+import { MENU_CATEGORIES, MenuCategory, MenuItem } from "@/data/menu";
 import {
   Offer,
   getStoredOffers,
   fetchOffersFromServer,
   STORAGE_KEY_AUTH,
 } from "@/data/offers";
+import {
+  StoreHoursSettings,
+  DEFAULT_STORE_HOURS,
+  getStoredSettings,
+  fetchSettingsFromServer,
+  saveSettingsToServer,
+} from "@/data/settings";
+import {
+  MenuOverridesState,
+  EMPTY_MENU_OVERRIDES,
+  mergeMenuCategories,
+  getStoredMenuOverrides,
+  fetchMenuOverridesFromServer,
+  saveMenuOverridesToServer,
+} from "@/data/menu-overrides";
 
 export interface CartItem {
   cartKey: string;
@@ -45,6 +60,13 @@ interface CartContextValue {
   setOffers: React.Dispatch<React.SetStateAction<Offer[]>>;
   refreshOffers: () => Promise<void>;
   isAdminLoggedIn: boolean;
+  storeHours: StoreHoursSettings;
+  updateStoreHours: (next: StoreHoursSettings) => Promise<StoreHoursSettings>;
+  refreshSettings: () => Promise<void>;
+  menuCategories: MenuCategory[];
+  menuOverrides: MenuOverridesState;
+  updateMenuOverrides: (next: MenuOverridesState) => Promise<MenuOverridesState>;
+  refreshMenu: () => Promise<void>;
 }
 
 const CartContext = createContext<CartContextValue | null>(null);
@@ -61,6 +83,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const [offers, setOffers] = useState<Offer[]>([]);
   const [isAdminLoggedIn, setIsAdminLoggedIn] = useState(false);
+  const [storeHours, setStoreHours] = useState<StoreHoursSettings>(DEFAULT_STORE_HOURS);
+  const [menuOverrides, setMenuOverrides] = useState<MenuOverridesState>(EMPTY_MENU_OVERRIDES);
 
   // Hydrate cart from localStorage
   useEffect(() => {
@@ -94,33 +118,70 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     setOffers(loaded);
   }, []);
 
+  const refreshSettings = useCallback(async () => {
+    const loaded = await fetchSettingsFromServer();
+    setStoreHours(loaded);
+  }, []);
+
+  const updateStoreHours = useCallback(async (next: StoreHoursSettings) => {
+    const saved = await saveSettingsToServer(next);
+    setStoreHours(saved);
+    return saved;
+  }, []);
+
+  const refreshMenu = useCallback(async () => {
+    const loaded = await fetchMenuOverridesFromServer();
+    setMenuOverrides(loaded);
+  }, []);
+
+  const updateMenuOverrides = useCallback(async (next: MenuOverridesState) => {
+    const saved = await saveMenuOverridesToServer(next);
+    setMenuOverrides(saved);
+    return saved;
+  }, []);
+
   useEffect(() => {
     const cached = getStoredOffers();
     if (cached.length > 0) {
       setOffers(cached);
     }
+    setStoreHours(getStoredSettings());
+    setMenuOverrides(getStoredMenuOverrides());
     if (typeof window !== "undefined") {
       setIsAdminLoggedIn(localStorage.getItem(STORAGE_KEY_AUTH) === "true");
     }
     refreshOffers();
+    refreshSettings();
+    refreshMenu();
 
     const handleUpdate = () => {
       if (typeof window !== "undefined") {
         setIsAdminLoggedIn(localStorage.getItem(STORAGE_KEY_AUTH) === "true");
         setOffers(getStoredOffers());
+        setStoreHours(getStoredSettings());
+        setMenuOverrides(getStoredMenuOverrides());
       }
     };
 
     window.addEventListener("cafe7_offers_updated", handleUpdate);
+    window.addEventListener("cafe7_settings_updated", handleUpdate);
+    window.addEventListener("cafe7_menu_updated", handleUpdate);
     window.addEventListener("cafe7_auth_changed", handleUpdate);
     window.addEventListener("storage", handleUpdate);
 
     return () => {
       window.removeEventListener("cafe7_offers_updated", handleUpdate);
+      window.removeEventListener("cafe7_settings_updated", handleUpdate);
+      window.removeEventListener("cafe7_menu_updated", handleUpdate);
       window.removeEventListener("cafe7_auth_changed", handleUpdate);
       window.removeEventListener("storage", handleUpdate);
     };
-  }, [refreshOffers]);
+  }, [refreshOffers, refreshSettings, refreshMenu]);
+
+  const menuCategories = useMemo(
+    () => mergeMenuCategories(MENU_CATEGORIES, menuOverrides),
+    [menuOverrides]
+  );
 
   const triggerToast = useCallback((msg: string) => {
     setToastMessage(msg);
@@ -192,6 +253,13 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         setOffers,
         refreshOffers,
         isAdminLoggedIn,
+        storeHours,
+        updateStoreHours,
+        refreshSettings,
+        menuCategories,
+        menuOverrides,
+        updateMenuOverrides,
+        refreshMenu,
       }}
     >
       {children}

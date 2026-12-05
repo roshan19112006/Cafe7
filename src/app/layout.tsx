@@ -42,7 +42,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`h-full scroll-smooth ${outfit.variable} ${fraunces.variable}`}>
-      <body className="min-h-full bg-[#F6F4F0] text-[#171311] antialiased">
+      <body className="min-h-full bg-[#F7F1E2] text-[#111111] antialiased">
         <CartProvider>
           <SiteShell>{children}</SiteShell>
         </CartProvider>
