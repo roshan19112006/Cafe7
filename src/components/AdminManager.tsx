@@ -118,7 +118,7 @@ export default function AdminManager({ isOpen, onClose, onOffersChange }: AdminM
   } = useCart();
 
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [username, setUsername] = useState("admin");
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [authError, setAuthError] = useState("");
@@ -274,15 +274,12 @@ export default function AdminManager({ isOpen, onClose, onOffersChange }: AdminM
     const cleanPass = password.trim();
     const cleanUser = username.trim().toLowerCase();
 
-    if (
-      (cleanUser === "admin" || cleanUser === "cafe7") &&
-      (cleanPass === "cafe7admin" || cleanPass === "cafe7@2026" || cleanPass === "cafe7")
-    ) {
+    if (cleanUser === "cafe7" && cleanPass === "Cafe7$6688") {
       setIsAuthenticated(true);
       setAuthError("");
       sessionStorage.setItem(STORAGE_KEY_AUTH, "authenticated");
     } else {
-      setAuthError("Invalid credentials. Try admin / cafe7admin");
+      setAuthError("Invalid username or password.");
     }
   };
 
@@ -706,7 +703,7 @@ export default function AdminManager({ isOpen, onClose, onOffersChange }: AdminM
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                     required
-                    placeholder="admin"
+                    placeholder="Enter username"
                     className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#C9A24B]/50 focus:outline-none focus:border-[#111111] text-sm font-semibold"
                   />
                 </div>
