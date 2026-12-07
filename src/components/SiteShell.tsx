@@ -124,11 +124,11 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col text-[#111111]">
-        {/* Top Golden Scroll Progress Line */}
+      <div className="min-h-screen flex flex-col text-[#2A1D0D]">
+        {/* Top Bronze-Gold Scroll Progress Line */}
         <motion.div
           style={{ scaleX, transformOrigin: "left" }}
-          className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#111111] via-[#C48A18] to-[#F4D27B] z-[60] pointer-events-none"
+          className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#CFAD7C] via-[#9A5C08] to-[#7D4A06] z-[60] pointer-events-none"
         />
 
         {/* Toast Notification */}
@@ -140,9 +140,9 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 14, scale: 0.95 }}
               transition={{ type: "spring", stiffness: 360, damping: 28 }}
-              className="fixed bottom-6 right-4 sm:bottom-8 sm:right-8 z-50 bg-[#111111] text-[#F4D27B] px-5 py-3.5 rounded-full border-2 border-[#C9A24B] shadow-[0_14px_32px_rgba(0,0,0,0.35)] flex items-center gap-2.5 text-sm font-bold"
+              className="fixed bottom-6 right-4 sm:bottom-8 sm:right-8 z-50 bg-[#9A5C08] text-white px-5 py-3.5 rounded-full border border-[#CFAD7C] shadow-[0_14px_32px_rgba(154,92,8,0.28)] flex items-center gap-2.5 text-sm font-bold"
             >
-              <CheckCircle2 className="w-4 h-4 text-[#34D399] shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-[#FCF7EC] shrink-0" />
               <span>{toastMessage}</span>
             </motion.div>
           )}
@@ -179,19 +179,19 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
                   alt="Café 7 Crest"
                   className="h-9 sm:h-10 w-auto object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
                 />
-                <span className="cx-wordmark">
-                  CAFÉ <span className="text-[#9A6B14]">7</span>
-                </span>
-                <span className="hidden xl:inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#111111] border border-[#C9A24B] text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#F4D27B]">
-                  Est. Chennai
-                </span>
+                <div className="flex flex-col">
+                  <span className="cx-wordmark">CAFÉ 7</span>
+                  <span className="hidden sm:block text-[9px] font-bold uppercase tracking-[0.14em] text-[#9A5C08] mt-0.5">
+                    Premium Digital Menu
+                  </span>
+                </div>
               </Link>
             </div>
 
             {/* Centered Desktop Pill Tabs */}
             <nav
               aria-label="Desktop navigation"
-              className="hidden lg:flex items-center gap-1 bg-[#EFE4CA]/90 border border-[#C9A24B]/50 rounded-full p-1"
+              className="hidden lg:flex items-center gap-1 bg-[#F3E7D2]/85 border border-[#CFAD7C] rounded-full p-1"
             >
               {[
                 { id: "home", label: "Home", href: "/", active: isHomePage },
@@ -206,20 +206,20 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
                       <motion.span
                         layoutId="topbar-active-pill"
                         transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                        className="absolute inset-0 rounded-full bg-[#111111] border border-[#C9A24B] shadow-sm -z-10"
+                        className="absolute inset-0 rounded-full bg-[#9A5C08] border border-[#9A5C08] shadow-xs -z-10"
                       />
                     )}
                     <span className="relative z-10 inline-flex items-center gap-1.5">
                       <span>{tab.label}</span>
                       {tab.badge && (
-                        <span className="w-2 h-2 rounded-full bg-[#B87A14] animate-pulse" />
+                        <span className="w-2 h-2 rounded-full bg-[#B1792F] animate-pulse" />
                       )}
                     </span>
                   </>
                 );
 
                 const cls = `relative px-4 py-1.5 rounded-full text-xs font-bold transition-colors z-10 cursor-pointer ${
-                  tab.active ? "text-[#F4D27B]" : "text-[#111111] hover:text-[#9A6B14]"
+                  tab.active ? "text-white" : "text-[#4E391F] hover:text-[#9A5C08]"
                 }`;
 
                 return (
@@ -236,8 +236,8 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
                 href="/menu"
                 className={`lg:hidden inline-flex items-center px-3 h-9 rounded-full text-xs font-extrabold border transition ${
                   isMenuPage
-                    ? "bg-[#111111] text-[#F4D27B] border-[#C9A24B]"
-                    : "bg-[#F4E8C9] text-[#111111] border-[#C9A24B] hover:bg-[#111111] hover:text-[#F4D27B]"
+                    ? "bg-[#9A5C08] text-white border-[#9A5C08]"
+                    : "bg-[#F3E7D2] text-[#9A5C08] border-[#CFAD7C] hover:bg-[#9A5C08] hover:text-white"
                 }`}
               >
                 Menu
@@ -294,7 +294,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.96 }}
                 onClick={() => setIsCartOpen(true)}
-                className="relative inline-flex items-center gap-2 h-9 sm:h-10 px-3.5 sm:px-4 rounded-full bg-[#111111] hover:bg-[#9A6B14] text-[#F4D27B] hover:text-white border border-[#C9A24B] text-xs font-bold shadow-sm transition cursor-pointer"
+                className="relative inline-flex items-center gap-2 h-9 sm:h-10 px-3.5 sm:px-4 rounded-full bg-[#9A5C08] hover:bg-[#7D4A06] text-white border border-[#9A5C08] text-xs font-bold shadow-xs transition cursor-pointer"
                 aria-label="Your Order"
                 title="Your Order"
               >
@@ -308,7 +308,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
                       animate={{ scale: 1, opacity: 1 }}
                       exit={{ scale: 0.5, opacity: 0 }}
                       transition={{ type: "spring", stiffness: 500, damping: 24 }}
-                      className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-[#C48A18] text-white text-[10px] font-extrabold"
+                      className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-[#FCF7EC] text-[#9A5C08] text-[10px] font-extrabold"
                     >
                       {cartItemCount}
                     </motion.span>
@@ -318,7 +318,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
             </div>
           </div>
 
-          {/* Clean Light Parchment Badge Mobile Navigation Sheet */}
+          {/* Warm Ivory & Bronze Mobile Navigation Sheet */}
           <AnimatePresence>
             {isNavOpen && (
               <motion.nav
@@ -327,7 +327,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
                 exit={{ opacity: 0, y: -10, scale: 0.98 }}
                 transition={{ type: "spring", stiffness: 360, damping: 30 }}
                 aria-label="Main navigation"
-                className="lg:hidden absolute top-[calc(100%+8px)] left-3 right-3 bg-[#FFFDF8] text-[#111111] rounded-3xl p-3 border-2 border-[#C9A24B] shadow-[0_24px_60px_rgba(17,17,17,0.22)] flex flex-col gap-1 z-50 max-h-[80dvh] overflow-y-auto"
+                className="lg:hidden absolute top-[calc(100%+8px)] left-3 right-3 bg-[#FCF7EC] text-[#2A1D0D] rounded-3xl p-3 border border-[#CFAD7C] shadow-[0_20px_50px_rgba(154,92,8,0.16)] flex flex-col gap-1 z-50 max-h-[80dvh] overflow-y-auto"
               >
                 {[
                   { label: "Home", href: "/", active: isHomePage },
@@ -336,14 +336,14 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
                     href: "/menu",
                     active: isMenuPage,
                     badge: `${totalItemCount} Items`,
-                    badgeTone: "bg-[#F4E8C9] text-[#111111] border border-[#C9A24B]",
+                    badgeTone: "bg-[#F3E7D2] text-[#9A5C08] border border-[#CFAD7C]",
                   },
                   { label: "Our Craft", href: "/#about-section" },
                   {
                     label: "Today's Drops",
                     href: "/#offers",
                     badge: offers.length > 0 ? `${offers.length} Live` : undefined,
-                    badgeTone: "bg-[#111111] text-[#F4D27B] border border-[#C9A24B]",
+                    badgeTone: "bg-[#9A5C08] text-white border border-[#9A5C08]",
                   },
                   { label: "Visit & Operating Hours", href: "/#contact-section" },
                 ].map((item, idx) => (
@@ -358,8 +358,8 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
                       onClick={() => setIsNavOpen(false)}
                       className={`w-full flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-bold transition ${
                         item.active
-                          ? "bg-[#111111] text-[#F4D27B] border border-[#C9A24B]"
-                          : "text-[#111111] hover:bg-[#F4E8C9]"
+                          ? "bg-[#9A5C08] text-white border border-[#9A5C08]"
+                          : "text-[#2A1D0D] hover:bg-[#F3E7D2]"
                       }`}
                     >
                       <span>{item.label}</span>
@@ -367,7 +367,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
                         <span
                           className={`text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full ${
                             item.active
-                              ? "bg-[#C48A18] text-white"
+                              ? "bg-[#FCF7EC] text-[#9A5C08]"
                               : item.badgeTone
                           }`}
                         >
@@ -378,14 +378,14 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
                   </motion.div>
                 ))}
 
-                <div className="grid grid-cols-2 gap-2 pt-2 mt-1 border-t border-[#C9A24B]/30">
+                <div className="grid grid-cols-2 gap-2 pt-2 mt-1 border-t border-[#CFAD7C]/50">
                   <button
                     type="button"
                     onClick={() => {
                       setIsNavOpen(false);
                       setIsMenuCardOpen(true);
                     }}
-                    className="py-2.5 px-3 rounded-2xl bg-[#F4E8C9] hover:bg-[#E7D4A6] text-[#111111] border border-[#C9A24B] text-xs font-bold transition cursor-pointer text-center"
+                    className="py-2.5 px-3 rounded-2xl bg-[#F3E7D2] hover:bg-[#EAD7B7] text-[#9A5C08] border border-[#CFAD7C] text-xs font-bold transition cursor-pointer text-center"
                   >
                     QR Print Menu
                   </button>
@@ -407,20 +407,20 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
         {/* Main Content */}
         <main className="page-content flex-1">{children}</main>
 
-        {/* Jet Black & Gold Badge Footer */}
-        <footer className="bg-[#111111] text-[#F5EFE0] border-t-2 border-[#C9A24B] px-4 sm:px-12 pt-12 sm:pt-16 pb-8 sm:pb-10 mt-auto">
+        {/* Warm Cream & Roasted Bronze Badge Footer */}
+        <footer className="bg-[#FCF7EC] text-[#4E391F] border-t-2 border-[#CFAD7C] px-4 sm:px-12 pt-12 sm:pt-16 pb-8 sm:pb-10 mt-auto">
           <div className="max-w-[1400px] mx-auto">
-            <div className="grid grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr] gap-8 sm:gap-10 pb-10 sm:pb-14 border-b border-[#C9A24B]/25">
+            <div className="grid grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr] gap-8 sm:gap-10 pb-10 sm:pb-14 border-b border-[#CFAD7C]/50">
               <div className="col-span-2 lg:col-span-1">
                 <img
                   src="/images/cafe7-logo-main.webp"
                   alt="Café 7"
                   className="cx-footer-logo mb-4 sm:mb-5"
                 />
-                <div className="font-serif text-base sm:text-[1.15rem] text-[#F4D27B] leading-[1.55] mb-3">
+                <div className="font-serif text-base sm:text-[1.15rem] text-[#9A5C08] font-bold leading-[1.55] mb-3">
                   &ldquo;Freshly Crafted. Served with Care.&rdquo;
                 </div>
-                <p className="text-[#C7BCA7] text-sm sm:text-[0.92rem] leading-[1.7] mb-5 max-w-[340px]">
+                <p className="text-[#5C4326] text-sm sm:text-[0.92rem] leading-[1.7] mb-5 max-w-[340px]">
                   Valasaravakkam&apos;s neighborhood gourmet café — golden brioche burgers, crispy loaded fries, specialty coffees &amp; indulgent desserts.
                 </p>
                 <div className="flex items-center gap-3">
@@ -428,7 +428,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
                     href="https://www.instagram.com/thecafe7.in"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-10 h-10 rounded-full bg-white/8 border border-[#C9A24B]/50 flex items-center justify-center text-[#F4D27B] hover:bg-[#C48A18] hover:text-white hover:-translate-y-0.5 transition"
+                    className="w-10 h-10 rounded-full bg-[#F3E7D2] border border-[#CFAD7C] flex items-center justify-center text-[#9A5C08] hover:bg-[#9A5C08] hover:text-white hover:-translate-y-0.5 transition"
                     title="Instagram"
                   >
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -441,7 +441,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
                     href="https://wa.me/917200699989"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-10 h-10 rounded-full bg-white/8 border border-[#C9A24B]/50 flex items-center justify-center text-[#F4D27B] hover:bg-[#16A34A] hover:border-[#16A34A] hover:text-white hover:-translate-y-0.5 transition"
+                    className="w-10 h-10 rounded-full bg-[#F3E7D2] border border-[#CFAD7C] flex items-center justify-center text-[#9A5C08] hover:bg-[#16A34A] hover:border-[#16A34A] hover:text-white hover:-translate-y-0.5 transition"
                     title="WhatsApp"
                   >
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
@@ -452,27 +452,27 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
               </div>
 
               <div>
-                <h4 className="font-serif text-[1.15rem] text-[#F4D27B] font-bold mb-5">
+                <h4 className="font-serif text-[1.15rem] text-[#9A5C08] font-bold mb-5">
                   Explore
                 </h4>
-                <ul className="flex flex-col gap-3 text-[0.9rem] text-[#DFD5C3]">
+                <ul className="flex flex-col gap-3 text-[0.9rem] text-[#4E391F]">
                   <li>
-                    <Link href="/" className="hover:text-[#F4D27B] transition">
+                    <Link href="/" className="hover:text-[#9A5C08] transition">
                       Home
                     </Link>
                   </li>
                   <li>
-                    <Link href="/menu" className="hover:text-[#F4D27B] transition">
+                    <Link href="/menu" className="hover:text-[#9A5C08] transition">
                       Full Menu ({totalItemCount})
                     </Link>
                   </li>
                   <li>
-                    <Link href="/#about-section" className="hover:text-[#F4D27B] transition">
+                    <Link href="/#about-section" className="hover:text-[#9A5C08] transition">
                       Our Craft
                     </Link>
                   </li>
                   <li>
-                    <Link href="/#offers" className="hover:text-[#F4D27B] transition">
+                    <Link href="/#offers" className="hover:text-[#9A5C08] transition">
                       Today&apos;s Drops
                     </Link>
                   </li>
@@ -480,13 +480,13 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
                     <button
                       type="button"
                       onClick={() => setIsCartOpen(true)}
-                      className="hover:text-[#F4D27B] transition cursor-pointer"
+                      className="hover:text-[#9A5C08] transition cursor-pointer"
                     >
                       Your Order Bag
                     </button>
                   </li>
                   <li>
-                    <Link href="/#contact-section" className="hover:text-[#F4D27B] transition">
+                    <Link href="/#contact-section" className="hover:text-[#9A5C08] transition">
                       Location &amp; Hours
                     </Link>
                   </li>
@@ -494,37 +494,37 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
               </div>
 
               <div>
-                <h4 className="font-serif text-[1.15rem] text-[#F4D27B] font-bold mb-5">
+                <h4 className="font-serif text-[1.15rem] text-[#9A5C08] font-bold mb-5">
                   Menu Favorites
                 </h4>
-                <ul className="flex flex-col gap-3 text-[0.9rem] text-[#DFD5C3]">
+                <ul className="flex flex-col gap-3 text-[0.9rem] text-[#4E391F]">
                   <li>
-                    <Link href="/menu?category=burgers" className="hover:text-[#F4D27B] transition">
+                    <Link href="/menu?category=burgers" className="hover:text-[#9A5C08] transition">
                       Brioche Burgers (14)
                     </Link>
                   </li>
                   <li>
-                    <Link href="/menu?category=wraps" className="hover:text-[#F4D27B] transition">
+                    <Link href="/menu?category=wraps" className="hover:text-[#9A5C08] transition">
                       Fresh Wraps (5)
                     </Link>
                   </li>
                   <li>
-                    <Link href="/menu?category=fries" className="hover:text-[#F4D27B] transition">
+                    <Link href="/menu?category=fries" className="hover:text-[#9A5C08] transition">
                       Fries &amp; Loaded Fries (7)
                     </Link>
                   </li>
                   <li>
-                    <Link href="/menu?category=coffee" className="hover:text-[#F4D27B] transition">
+                    <Link href="/menu?category=coffee" className="hover:text-[#9A5C08] transition">
                       Hot &amp; Cold Coffee (10)
                     </Link>
                   </li>
                   <li>
-                    <Link href="/menu?category=ice-cream-delights" className="hover:text-[#F4D27B] transition">
+                    <Link href="/menu?category=ice-cream-delights" className="hover:text-[#9A5C08] transition">
                       Desserts &amp; Sundaes (10)
                     </Link>
                   </li>
                   <li>
-                    <Link href="/menu?category=combos" className="hover:text-[#F4D27B] transition">
+                    <Link href="/menu?category=combos" className="hover:text-[#9A5C08] transition">
                       Meal Combos (3)
                     </Link>
                   </li>
@@ -532,40 +532,40 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
               </div>
 
               <div className="col-span-2 lg:col-span-1">
-                <h4 className="font-serif text-lg sm:text-[1.15rem] text-[#F4D27B] font-bold mb-4 sm:mb-5">
+                <h4 className="font-serif text-lg sm:text-[1.15rem] text-[#9A5C08] font-bold mb-4 sm:mb-5">
                   Visit &amp; Hours
                 </h4>
-                <div className="flex items-start gap-3 mb-4 text-[0.88rem] text-[#DFD5C3] leading-relaxed">
-                  <MapPin className="w-4 h-4 shrink-0 mt-1 text-[#C9A24B]" />
+                <div className="flex items-start gap-3 mb-4 text-[0.88rem] text-[#4E391F] leading-relaxed">
+                  <MapPin className="w-4 h-4 shrink-0 mt-1 text-[#9A5C08]" />
                   <span>74, Radha Ave Main Rd, Velan Nagar, Valasaravakkam, Chennai 600087</span>
                 </div>
-                <div className="flex items-center gap-3 mb-4 text-[0.88rem] text-[#DFD5C3]">
-                  <Phone className="w-4 h-4 shrink-0 text-[#C9A24B]" />
-                  <a href="tel:+917200699989" className="hover:text-[#F4D27B] transition">
+                <div className="flex items-center gap-3 mb-4 text-[0.88rem] text-[#4E391F]">
+                  <Phone className="w-4 h-4 shrink-0 text-[#9A5C08]" />
+                  <a href="tel:+917200699989" className="hover:text-[#9A5C08] transition">
                     +91 72006 99989
                   </a>
                 </div>
-                <div className="inline-block bg-white/8 text-[#F4D27B] px-4 py-2 rounded-full text-xs font-bold border border-[#C9A24B]/50 mt-1">
+                <div className="inline-block bg-[#F3E7D2] text-[#9A5C08] px-4 py-2 rounded-full text-xs font-bold border border-[#CFAD7C] mt-1">
                   {storeHours.daysLabel}: {storeHours.regularHours}
                 </div>
                 {storeHours.specialNotice && (
-                  <p className="text-[11px] text-[#34D399] font-semibold mt-2">
+                  <p className="text-[11px] text-[#15803D] font-semibold mt-2">
                     ★ {storeHours.specialNotice}
                   </p>
                 )}
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-7 text-[0.82rem] text-[#A89B84]">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-7 text-[0.82rem] text-[#725738]">
               <span>© {new Date().getFullYear()} Café 7 Chennai. Burgers • Fries • Coffee • Desserts.</span>
               <div className="flex items-center gap-7">
-                <Link href="/#about-section" className="hover:text-[#F4D27B] transition">
+                <Link href="/#about-section" className="hover:text-[#9A5C08] transition">
                   Kitchen Standards
                 </Link>
                 <button
                   type="button"
                   onClick={() => setIsAdminOpen(true)}
-                  className="hover:text-[#F4D27B] transition cursor-pointer inline-flex items-center gap-1.5 font-semibold"
+                  className="hover:text-[#9A5C08] transition cursor-pointer inline-flex items-center gap-1.5 font-semibold"
                 >
                   <Lock className="w-3.5 h-3.5" />
                   <span>Admin Portal</span>

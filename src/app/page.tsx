@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Offer, deleteOfferFromServer } from "@/data/offers";
 import { useCart } from "@/context/CartContext";
 import HeroCarousel from "@/components/HeroCarousel";
+import TopFoodSlider from "@/components/TopFoodSlider";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ExternalLink,
@@ -111,7 +112,13 @@ export default function Home() {
 
   return (
     <>
-      {/* 1. General Café Hero Showcase with Explore the Menu CTA */}
+      {/* 1. Automatic 4-Food-Image Showcase Slider (Top of Homepage) */}
+      <TopFoodSlider
+        onBrowseCategory={(catId) => router.push(`/menu?category=${encodeURIComponent(catId)}`)}
+        onExploreMenu={() => router.push("/menu")}
+      />
+
+      {/* 2. General Café Hero Showcase with Explore the Menu CTA */}
       <HeroCarousel
         totalItemCount={totalItemCount}
         categoryCount={menuCategories.length}
@@ -119,7 +126,7 @@ export default function Home() {
         onExploreMenu={() => router.push("/menu")}
       />
 
-      {/* 2. Visit Our Valasaravakkam Table & Editable Operating Hours */}
+      {/* 3. Visit Our Valasaravakkam Table & Editable Operating Hours */}
       <motion.section
         id="contact-section"
         initial={{ opacity: 0, y: 20 }}
@@ -129,44 +136,52 @@ export default function Home() {
         className="scroll-mt-24"
       >
         <div className="location-contact-section">
-          {/* Jet Black & Gold Badge Operating Hours Panel */}
+          {/* Champagne & Bronze Badge Operating Hours Panel */}
           <motion.div
             initial={{ opacity: 0, x: -24, scale: 0.97 }}
             whileInView={{ opacity: 1, x: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.05 }}
             transition={{ type: "spring", stiffness: 240, damping: 24, delay: 0.05 }}
-            className="bg-[#111111] text-white border-2 border-[#C9A24B] rounded-[24px] p-6 sm:p-8 flex flex-col justify-between gap-5 shadow-[0_18px_40px_rgba(17,17,17,0.22)]"
+            className="bg-[#F3E7D2] text-[#2A1D0D] border-2 border-[#CFAD7C] rounded-[24px] p-6 sm:p-8 flex flex-col justify-between gap-5 shadow-[0_14px_34px_rgba(154,92,8,0.12)]"
           >
             <div>
-              <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold mb-4 ${statusMeta.pillCls}`}>
+              <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold mb-4 ${
+                storeHours.statusMode === "closed"
+                  ? "bg-red-100 text-red-700 border border-red-300"
+                  : storeHours.statusMode === "early-close"
+                    ? "bg-amber-100 text-amber-800 border border-amber-300"
+                    : storeHours.statusMode === "extended"
+                      ? "bg-[#9A5C08] text-white border border-[#9A5C08]"
+                      : "bg-[#FCF7EC] text-[#15803D] border border-[#CFAD7C]"
+              }`}>
                 <span className={`w-2 h-2 rounded-full ${statusMeta.dotCls} animate-pulse`} />
                 <span>{statusMeta.label}</span>
               </div>
-              <div className="flex items-center gap-2 text-[#F4D27B] mb-1">
+              <div className="flex items-center gap-2 text-[#9A5C08] mb-1">
                 <CalendarClock className="w-4 h-4" />
                 <span className="text-[11px] font-extrabold uppercase tracking-[0.12em]">
                   Operating Hours
                 </span>
               </div>
-              <h4 className="font-serif text-xl sm:text-2xl font-bold text-white mb-2">
+              <h4 className="font-serif text-xl sm:text-2xl font-bold text-[#2A1D0D] mb-2">
                 {storeHours.daysLabel}
               </h4>
-              <strong className="text-[#F4D27B] block text-lg sm:text-xl font-extrabold tracking-wide">
+              <strong className="text-[#9A5C08] block text-lg sm:text-xl font-extrabold tracking-wide">
                 {storeHours.regularHours}
               </strong>
 
               {storeHours.specialNotice && (
-                <div className="mt-3 px-3.5 py-2 rounded-xl bg-white/8 border border-[#C9A24B]/50 text-xs text-[#F5EFE0] font-medium">
+                <div className="mt-3 px-3.5 py-2 rounded-xl bg-[#FCF7EC] border border-[#CFAD7C] text-xs text-[#4E391F] font-semibold">
                   ★ {storeHours.specialNotice}
                 </div>
               )}
             </div>
 
-            <div className="flex flex-wrap gap-2 pt-3 border-t border-[#C9A24B]/25">
-              <span className="bg-[#F4D27B] text-[#111111] text-[10px] font-extrabold uppercase tracking-[0.08em] px-3 py-1.5 rounded-full">
+            <div className="flex flex-wrap gap-2 pt-3 border-t border-[#CFAD7C]/60">
+              <span className="bg-[#9A5C08] text-white text-[10px] font-extrabold uppercase tracking-[0.08em] px-3 py-1.5 rounded-full">
                 Dine-In
               </span>
-              <span className="bg-white/10 text-[#F4D27B] border border-[#C9A24B]/50 text-[10px] font-extrabold uppercase tracking-[0.08em] px-3 py-1.5 rounded-full">
+              <span className="bg-[#FCF7EC] text-[#9A5C08] border border-[#CFAD7C] text-[10px] font-extrabold uppercase tracking-[0.08em] px-3 py-1.5 rounded-full">
                 Takeaway
               </span>
               <span className="bg-[#FC8019] text-white text-[10px] font-extrabold uppercase tracking-[0.08em] px-3 py-1.5 rounded-full">
@@ -183,14 +198,14 @@ export default function Home() {
             transition={{ type: "spring", stiffness: 240, damping: 24, delay: 0.08 }}
           >
             <span className="section-tag">Find Our Kitchen</span>
-            <h3 className="font-serif text-2xl sm:text-[2.15rem] text-[#111111] mb-3 leading-tight">
-              Swing By Our <em className="not-italic text-[#9A6B14]">Valasaravakkam Table</em>
+            <h3 className="font-serif text-2xl sm:text-[2.15rem] text-[#2A1D0D] mb-3 leading-tight">
+              Swing By Our <em className="not-italic text-[#9A5C08]">Valasaravakkam Table</em>
             </h3>
 
-            <p className="text-sm sm:text-[0.96rem] text-[#2A241D] leading-[1.65] mb-6">
+            <p className="text-sm sm:text-[0.96rem] text-[#4E391F] leading-[1.65] mb-6">
               Visit us for warm brioche burgers, iced specialty lattes, or sweet sundaes—prepared fresh to order every single day:
-              <span className="flex items-start gap-2 mt-3 font-bold text-[#111111]">
-                <MapPin className="w-4 h-4 text-[#9A6B14] shrink-0 mt-1" />
+              <span className="flex items-start gap-2 mt-3 font-bold text-[#2A1D0D]">
+                <MapPin className="w-4 h-4 text-[#9A5C08] shrink-0 mt-1" />
                 <span>74, Radha Ave Main Rd, Velan Nagar, Valasaravakkam, Chennai 600087</span>
               </span>
             </p>
@@ -267,11 +282,11 @@ export default function Home() {
             transition={{ duration: 0.5, ease: EASE_MODERN }}
           >
             <span className="section-tag">The Café 7 Way</span>
-            <h2 className="font-serif text-2xl sm:text-[2.65rem] font-extrabold text-[#111111] leading-[1.12] mb-4">
+            <h2 className="font-serif text-2xl sm:text-[2.65rem] font-extrabold text-[#2A1D0D] leading-[1.12] mb-4">
               Freshly Crafted.{" "}
-              <em className="not-italic text-[#9A6B14]">Zero Shortcuts</em>.
+              <em className="not-italic text-[#9A5C08]">Zero Shortcuts</em>.
             </h2>
-            <p className="text-sm sm:text-base text-[#2A241D] leading-[1.68] mb-5">
+            <p className="text-sm sm:text-base text-[#4E391F] leading-[1.68] mb-5">
               From hand-breaded chicken fillets and buttered brioche to rich Arabica espresso shots and three-scoop ice cream sundaes, every ticket is prepared fresh the minute you order.
             </p>
           </motion.div>
@@ -283,7 +298,7 @@ export default function Home() {
             transition={{ duration: 0.55, delay: 0.06, ease: EASE_MODERN }}
             className="manifesto-quote-card"
           >
-            <em className="font-serif text-base sm:text-[1.1rem] text-[#111111] not-italic leading-[1.55] block">
+            <em className="font-serif text-base sm:text-[1.1rem] text-[#2A1D0D] not-italic leading-[1.55] block">
               &ldquo;Great food, honest ingredients, and warm hospitality make every café stop a great moment.&rdquo;
             </em>
           </motion.div>
@@ -300,14 +315,14 @@ export default function Home() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: 0.05 }}
                 transition={{ duration: 0.4, delay: 0.08 + idx * 0.06, ease: EASE_MODERN }}
-                className="flex items-center gap-3 text-sm sm:text-[0.94rem] text-[#111111] font-semibold"
+                className="flex items-center gap-3 text-sm sm:text-[0.94rem] text-[#2A1D0D] font-semibold"
               >
                 <motion.span
                   initial={{ scale: 0.5 }}
                   whileInView={{ scale: 1 }}
                   viewport={{ once: true, amount: 0.05 }}
                   transition={{ type: "spring", stiffness: 420, damping: 18, delay: 0.12 + idx * 0.06 }}
-                  className="w-5 h-5 rounded-full bg-[#111111] border border-[#C9A24B] text-[#F4D27B] font-extrabold text-xs flex items-center justify-center shrink-0"
+                  className="w-5 h-5 rounded-full bg-[#F3E7D2] border border-[#CFAD7C] text-[#9A5C08] font-extrabold text-xs flex items-center justify-center shrink-0"
                 >
                   ✓
                 </motion.span>
@@ -340,7 +355,7 @@ export default function Home() {
           transition={{ duration: 0.6, ease: EASE_MODERN }}
           className="manifesto-image-stage order-1 lg:order-2"
         >
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 border border-[#C9A24B]/60 text-[#F4D27B] text-[11px] font-bold uppercase tracking-wider mb-3">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F3E7D2] border border-[#CFAD7C] text-[#9A5C08] text-[11px] font-bold uppercase tracking-wider mb-3">
             <Flame className="w-3.5 h-3.5" />
             <span>Made Fresh on Order</span>
           </div>
@@ -355,19 +370,19 @@ export default function Home() {
             }}
             src="/images/items/classic-big-crunch-burger.webp"
             alt="Café 7 Signature Big Crunch Burger"
-            className="rounded-[20px] w-full object-contain max-h-[220px] sm:max-h-[340px] mx-auto drop-shadow-[0_18px_34px_rgba(0,0,0,0.45)]"
+            className="rounded-[20px] w-full object-contain max-h-[220px] sm:max-h-[340px] mx-auto drop-shadow-[0_14px_26px_rgba(154,92,8,0.18)]"
           />
         </motion.div>
       </section>
 
-      {/* 4. Jet Black & Gold Badge Climax Band: Today's Kitchen Drops & Deals (#offers) */}
+      {/* 4. Ivory Cream & Bronze-Gold Climax Band: Today's Kitchen Drops & Deals (#offers) */}
       <motion.section
         id="offers"
         initial={{ opacity: 0, y: 22 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.05 }}
         transition={{ duration: 0.55, ease: EASE_MODERN }}
-        className="scroll-mt-24 mb-8 sm:mb-12 rounded-[30px] bg-[#111111] text-white p-6 sm:p-10 lg:p-12 border-2 border-[#C9A24B] outline-1 outline-[#F4D27B]/25 -outline-offset-8 shadow-[0_24px_60px_rgba(17,17,17,0.3)] relative overflow-hidden"
+        className="scroll-mt-24 mb-8 sm:mb-12 rounded-[30px] bg-[#FCF7EC] text-[#2A1D0D] p-6 sm:p-10 lg:p-12 border-2 border-[#CFAD7C] outline-1 outline-[#9A5C08]/15 -outline-offset-8 shadow-[0_20px_50px_rgba(154,92,8,0.1)] relative overflow-hidden"
       >
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[1fr_1.35fr] gap-7 sm:gap-10 items-center">
           {/* Left Copy Column */}
@@ -381,11 +396,11 @@ export default function Home() {
               </span>
             </div>
 
-            <h2 className="font-serif text-2xl sm:text-[2.4rem] font-extrabold text-white leading-[1.12] mb-3">
-              Today&apos;s Kitchen <em className="not-italic text-[#F4D27B]">Specials</em>
+            <h2 className="font-serif text-2xl sm:text-[2.4rem] font-extrabold text-[#2A1D0D] leading-[1.12] mb-3">
+              Today&apos;s Kitchen <em className="not-italic text-[#9A5C08]">Specials</em>
             </h2>
 
-            <p className="text-sm sm:text-[0.95rem] text-[#D7CFC1] leading-relaxed max-w-[500px] mb-6">
+            <p className="text-sm sm:text-[0.95rem] text-[#4E391F] leading-relaxed max-w-[500px] mb-6">
               Special bundles and counter deals updated straight from our kitchen portal. Claim on WhatsApp or explore the full menu.
             </p>
 
@@ -395,7 +410,7 @@ export default function Home() {
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.97 }}
                 onClick={() => router.push("/menu")}
-                className="inline-flex items-center justify-center gap-2 bg-[#F4D27B] text-[#111111] hover:bg-white font-extrabold text-xs sm:text-sm py-3 px-6 rounded-full transition cursor-pointer w-full sm:w-auto shadow-md"
+                className="inline-flex items-center justify-center gap-2 bg-[#9A5C08] text-white hover:bg-[#7D4A06] font-extrabold text-xs sm:text-sm py-3 px-6 rounded-full transition cursor-pointer w-full sm:w-auto shadow-md"
               >
                 <span>Explore Full Menu ({totalItemCount} Items)</span>
                 <ArrowRight className="w-4 h-4" />
@@ -411,7 +426,7 @@ export default function Home() {
           >
             {activeOfferList.length > 1 && (
               <div className="flex items-center justify-between mb-3 px-1">
-                <span className="text-xs font-bold text-[#F4D27B]">
+                <span className="text-xs font-bold text-[#9A5C08]">
                   Offer {(activeOfferIndex % activeOfferList.length) + 1} of{" "}
                   {activeOfferList.length}
                 </span>
@@ -424,7 +439,7 @@ export default function Home() {
                           (prev - 1 + activeOfferList.length) % activeOfferList.length
                       )
                     }
-                    className="p-1.5 rounded-full bg-white/10 border border-[#C9A24B]/50 text-[#F4D27B] hover:bg-[#C48A18] hover:text-white cursor-pointer transition"
+                    className="p-1.5 rounded-full bg-[#F3E7D2] border border-[#CFAD7C] text-[#9A5C08] hover:bg-[#9A5C08] hover:text-white cursor-pointer transition"
                     aria-label="Previous offer"
                   >
                     <ChevronLeft className="w-3.5 h-3.5" />
@@ -434,7 +449,7 @@ export default function Home() {
                     onClick={() =>
                       setActiveOfferIndex((prev) => (prev + 1) % activeOfferList.length)
                     }
-                    className="p-1.5 rounded-full bg-white/10 border border-[#C9A24B]/50 text-[#F4D27B] hover:bg-[#C48A18] hover:text-white cursor-pointer transition"
+                    className="p-1.5 rounded-full bg-[#F3E7D2] border border-[#CFAD7C] text-[#9A5C08] hover:bg-[#9A5C08] hover:text-white cursor-pointer transition"
                     aria-label="Next offer"
                   >
                     <ChevronRight className="w-3.5 h-3.5" />
@@ -455,7 +470,7 @@ export default function Home() {
                 >
                   <div
                     onClick={() => setSelectedOfferPreview(currentOffer)}
-                    className="relative rounded-[16px] overflow-hidden h-[200px] sm:h-auto sm:aspect-[4/5] cursor-pointer bg-[#1C1712] border border-[#C9A24B]/60 group"
+                    className="relative rounded-[16px] overflow-hidden h-[200px] sm:h-auto sm:aspect-[4/5] cursor-pointer bg-[#FCF7EC] border border-[#CFAD7C] group"
                     title="Click to inspect full drop poster"
                   >
                     <img
@@ -463,29 +478,29 @@ export default function Home() {
                       alt={currentOffer.title}
                       className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
                     />
-                    <span className="absolute top-2.5 left-2.5 bg-[#111111] border border-[#C9A24B] text-[#F4D27B] text-[9px] font-extrabold tracking-[0.06em] px-2.5 py-1 rounded-full uppercase shadow-sm">
+                    <span className="absolute top-2.5 left-2.5 bg-[#9A5C08] border border-[#CFAD7C] text-white text-[9px] font-extrabold tracking-[0.06em] px-2.5 py-1 rounded-full uppercase shadow-sm">
                       {currentOffer.badge || "WEEKDAY EXCLUSIVE"}
                     </span>
                   </div>
 
                   <div className="flex flex-col">
                     <div className="flex items-center gap-2.5 flex-wrap mb-2">
-                      <span className="bg-[#C48A18]/20 text-[#F4D27B] border border-[#C9A24B]/40 text-[10px] sm:text-[11px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-[0.05em]">
+                      <span className="bg-[#F3E7D2] text-[#9A5C08] border border-[#CFAD7C] text-[10px] sm:text-[11px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-[0.05em]">
                         SPECIAL DROP
                       </span>
                       {currentOffer.validTill && (
-                        <span className="inline-flex items-center gap-1 text-[11px] sm:text-xs text-[#E5DEC9] font-medium">
-                          <Clock className="w-3.5 h-3.5 text-[#F4D27B]" />
+                        <span className="inline-flex items-center gap-1 text-[11px] sm:text-xs text-[#5C4326] font-medium">
+                          <Clock className="w-3.5 h-3.5 text-[#9A5C08]" />
                           <span>{currentOffer.validTill}</span>
                         </span>
                       )}
                     </div>
 
-                    <h3 className="font-serif text-lg sm:text-2xl font-bold text-white mb-2 leading-snug">
+                    <h3 className="font-serif text-lg sm:text-2xl font-bold text-[#2A1D0D] mb-2 leading-snug">
                       {currentOffer.title}
                     </h3>
 
-                    <p className="text-xs sm:text-[0.86rem] text-[#D7CFC1] leading-relaxed mb-5 line-clamp-3">
+                    <p className="text-xs sm:text-[0.86rem] text-[#4E391F] leading-relaxed mb-5 line-clamp-3">
                       {currentOffer.description}
                     </p>
 
@@ -503,7 +518,7 @@ export default function Home() {
                       <button
                         type="button"
                         onClick={() => setSelectedOfferPreview(currentOffer)}
-                        className="inline-flex items-center justify-center gap-1.5 bg-white/10 hover:bg-[#F4D27B] text-[#F4D27B] hover:text-[#111111] border border-[#C9A24B]/60 px-4 py-2.5 rounded-full text-xs font-bold transition cursor-pointer"
+                        className="inline-flex items-center justify-center gap-1.5 bg-[#F3E7D2] hover:bg-[#9A5C08] text-[#9A5C08] hover:text-white border border-[#CFAD7C] px-4 py-2.5 rounded-full text-xs font-bold transition cursor-pointer"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         <span>Poster</span>
