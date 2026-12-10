@@ -1,6 +1,8 @@
 {
-  "daysLabel": "All Days (Mon – Sun)",
+  "daysLabel": "Sun – Wed",
   "regularHours": "10:00 AM – 10:00 PM",
+  "weekendDaysLabel": "Thu, Fri & Sat",
+  "weekendHours": "10:00 AM – 12:00 AM (Midnight)",
   "statusMode": "regular",
   "specialNotice": "",
   "updatedAt": ""

@@ -71,6 +71,10 @@ export async function PUT(request: NextRequest) {
     const updated: StoreHoursSettings = {
       daysLabel: String(body.daysLabel || DEFAULT_STORE_HOURS.daysLabel).trim(),
       regularHours: String(body.regularHours || DEFAULT_STORE_HOURS.regularHours).trim(),
+      weekendDaysLabel: String(
+        body.weekendDaysLabel ?? DEFAULT_STORE_HOURS.weekendDaysLabel
+      ).trim(),
+      weekendHours: String(body.weekendHours ?? DEFAULT_STORE_HOURS.weekendHours).trim(),
       statusMode: ["regular", "extended", "early-close", "closed"].includes(body.statusMode)
         ? body.statusMode
         : "regular",

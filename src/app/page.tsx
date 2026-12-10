@@ -157,18 +157,34 @@ export default function Home() {
                 <span className={`w-2 h-2 rounded-full ${statusMeta.dotCls} animate-pulse`} />
                 <span>{statusMeta.label}</span>
               </div>
-              <div className="flex items-center gap-2 text-[#9A5C08] mb-1">
+              <div className="flex items-center gap-2 text-[#9A5C08] mb-2">
                 <CalendarClock className="w-4 h-4" />
                 <span className="text-[11px] font-extrabold uppercase tracking-[0.12em]">
                   Operating Hours
                 </span>
               </div>
-              <h4 className="font-serif text-xl sm:text-2xl font-bold text-[#2A1D0D] mb-2">
-                {storeHours.daysLabel}
-              </h4>
-              <strong className="text-[#9A5C08] block text-lg sm:text-xl font-extrabold tracking-wide">
-                {storeHours.regularHours}
-              </strong>
+
+              <div className="space-y-2.5">
+                {storeHours.weekendDaysLabel && storeHours.weekendHours && (
+                  <div className="rounded-xl bg-[#FCF7EC] border border-[#CFAD7C] px-3.5 py-2.5">
+                    <span className="block text-xs font-bold text-[#2A1D0D]">
+                      {storeHours.weekendDaysLabel}
+                    </span>
+                    <strong className="text-[#9A5C08] block text-sm sm:text-base font-extrabold tracking-wide mt-0.5">
+                      {storeHours.weekendHours}
+                    </strong>
+                  </div>
+                )}
+
+                <div className="rounded-xl bg-[#FCF7EC]/80 border border-[#CFAD7C]/80 px-3.5 py-2.5">
+                  <span className="block text-xs font-bold text-[#2A1D0D]">
+                    {storeHours.daysLabel}
+                  </span>
+                  <strong className="text-[#9A5C08] block text-sm sm:text-base font-extrabold tracking-wide mt-0.5">
+                    {storeHours.regularHours}
+                  </strong>
+                </div>
+              </div>
 
               {storeHours.specialNotice && (
                 <div className="mt-3 px-3.5 py-2 rounded-xl bg-[#FCF7EC] border border-[#CFAD7C] text-xs text-[#4E391F] font-semibold">

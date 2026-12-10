@@ -62,34 +62,44 @@ const HOURS_PRESETS: {
   label: string;
   daysLabel: string;
   regularHours: string;
+  weekendDaysLabel: string;
+  weekendHours: string;
   statusMode: StoreStatusMode;
   specialNotice: string;
 }[] = [
   {
-    label: "Regular (10 AM – 10 PM)",
-    daysLabel: "Mon – Sun",
+    label: "Regular Café Schedule",
+    daysLabel: "Sun – Wed",
     regularHours: "10:00 AM – 10:00 PM",
+    weekendDaysLabel: "Thu, Fri & Sat",
+    weekendHours: "10:00 AM – 12:00 AM (Midnight)",
     statusMode: "regular",
     specialNotice: "",
   },
   {
-    label: "Extended Late (10 AM – 11:30 PM)",
-    daysLabel: "Mon – Sun",
-    regularHours: "10:00 AM – 11:30 PM",
+    label: "Extended Late (All Days 12 AM)",
+    daysLabel: "Sun – Wed",
+    regularHours: "10:00 AM – 12:00 AM (Midnight)",
+    weekendDaysLabel: "Thu, Fri & Sat",
+    weekendHours: "10:00 AM – 12:00 AM (Midnight)",
     statusMode: "extended",
-    specialNotice: "Extended hours today for special celebration!",
+    specialNotice: "Extended midnight hours today for special occasion!",
   },
   {
     label: "Early Close (10 AM – 8 PM)",
-    daysLabel: "Mon – Sun",
+    daysLabel: "Sun – Wed",
     regularHours: "10:00 AM – 8:00 PM",
+    weekendDaysLabel: "Thu, Fri & Sat",
+    weekendHours: "10:00 AM – 8:00 PM",
     statusMode: "early-close",
     specialNotice: "Closing early at 8:00 PM today.",
   },
   {
     label: "Closed Today",
-    daysLabel: "Mon – Sun",
+    daysLabel: "Sun – Wed",
     regularHours: "10:00 AM – 10:00 PM",
+    weekendDaysLabel: "Thu, Fri & Sat",
+    weekendHours: "10:00 AM – 12:00 AM (Midnight)",
     statusMode: "closed",
     specialNotice: "Closed today for a special occasion. See you tomorrow!",
   },
@@ -520,6 +530,8 @@ export default function AdminManager({ isOpen, onClose, onOffersChange }: AdminM
         ...hoursForm,
         daysLabel: hoursForm.daysLabel.trim(),
         regularHours: hoursForm.regularHours.trim(),
+        weekendDaysLabel: (hoursForm.weekendDaysLabel || "").trim(),
+        weekendHours: (hoursForm.weekendHours || "").trim(),
         specialNotice: hoursForm.specialNotice.trim(),
         updatedAt: new Date().toISOString(),
       });
@@ -1421,6 +1433,8 @@ export default function AdminManager({ isOpen, onClose, onOffersChange }: AdminM
                                 ...prev,
                                 daysLabel: preset.daysLabel,
                                 regularHours: preset.regularHours,
+                                weekendDaysLabel: preset.weekendDaysLabel,
+                                weekendHours: preset.weekendHours,
                                 statusMode: preset.statusMode,
                                 specialNotice: preset.specialNotice,
                               }))
@@ -1437,7 +1451,44 @@ export default function AdminManager({ isOpen, onClose, onOffersChange }: AdminM
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
                         <label className="block text-[10px] font-bold uppercase tracking-wider text-[#5B4F3B] mb-1">
-                          Operating Days Label *
+                          Late Weekend Days Label
+                        </label>
+                        <input
+                          type="text"
+                          value={hoursForm.weekendDaysLabel}
+                          onChange={(e) =>
+                            setHoursForm((prev) => ({
+                              ...prev,
+                              weekendDaysLabel: e.target.value,
+                            }))
+                          }
+                          placeholder="Thu, Fri & Sat"
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF7EE] border border-[#C9A24B]/45 text-sm font-semibold focus:outline-none focus:border-[#111111]"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[10px] font-bold uppercase tracking-wider text-[#5B4F3B] mb-1">
+                          Late Weekend Hours
+                        </label>
+                        <input
+                          type="text"
+                          value={hoursForm.weekendHours}
+                          onChange={(e) =>
+                            setHoursForm((prev) => ({
+                              ...prev,
+                              weekendHours: e.target.value,
+                            }))
+                          }
+                          placeholder="10:00 AM – 12:00 AM (Midnight)"
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF7EE] border border-[#C9A24B]/45 text-sm font-semibold focus:outline-none focus:border-[#111111]"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-[10px] font-bold uppercase tracking-wider text-[#5B4F3B] mb-1">
+                          Weekday / Sun–Wed Days Label *
                         </label>
                         <input
                           type="text"
@@ -1446,13 +1497,13 @@ export default function AdminManager({ isOpen, onClose, onOffersChange }: AdminM
                             setHoursForm((prev) => ({ ...prev, daysLabel: e.target.value }))
                           }
                           required
-                          placeholder="Mon – Sun"
+                          placeholder="Sun – Wed"
                           className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF7EE] border border-[#C9A24B]/45 text-sm font-semibold focus:outline-none focus:border-[#111111]"
                         />
                       </div>
                       <div>
                         <label className="block text-[10px] font-bold uppercase tracking-wider text-[#5B4F3B] mb-1">
-                          Open – Close Time *
+                          Sun–Wed Open – Close Time *
                         </label>
                         <input
                           type="text"

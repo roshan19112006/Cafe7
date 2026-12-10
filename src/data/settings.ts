@@ -3,20 +3,24 @@ export type StoreStatusMode = "regular" | "extended" | "early-close" | "closed";
 export interface StoreHoursSettings {
   daysLabel: string;
   regularHours: string;
+  weekendDaysLabel: string;
+  weekendHours: string;
   statusMode: StoreStatusMode;
   specialNotice: string;
   updatedAt: string;
 }
 
 export const DEFAULT_STORE_HOURS: StoreHoursSettings = {
-  daysLabel: "All Days (Mon – Sun)",
+  daysLabel: "Sun – Wed",
   regularHours: "10:00 AM – 10:00 PM",
+  weekendDaysLabel: "Thu, Fri & Sat",
+  weekendHours: "10:00 AM – 12:00 AM (Midnight)",
   statusMode: "regular",
   specialNotice: "",
   updatedAt: "",
 };
 
-const STORAGE_KEY_SETTINGS = "cafe7_store_settings_v1";
+const STORAGE_KEY_SETTINGS = "cafe7_store_settings_v2";
 
 export function getStoredSettings(): StoreHoursSettings {
   if (typeof window === "undefined") return DEFAULT_STORE_HOURS;

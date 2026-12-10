@@ -30,6 +30,20 @@ export const EXTRAS: ExtraOption[] = [
   { id: "ext-dipping", name: "Extra Dipping Sauce", price: 30 }
 ];
 
+export const SOFT_DRINK_OPTIONS: string[] = [
+  "Pepsi",
+  "Black Pepsi",
+  "7UP",
+  "Mirinda",
+  "Sprite",
+  "Coca-Cola",
+];
+
+export function requiresSoftDrinkChoice(item: Pick<MenuItem, "id" | "name">): boolean {
+  const lower = item.name.toLowerCase();
+  return item.id === "bv-3" || item.id === "co-1" || lower.includes("soft drink");
+}
+
 export const MENU_CATEGORIES: MenuCategory[] = [
   {
     id: "chicken-crunch-burgers",
@@ -959,8 +973,8 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         price: 60,
         isVeg: true,
         image: "/images/items/chilled-beverages.webp",
-        badge: "Chilled",
-        description: "Chilled aerated canned beverages (Pepsi, Black Pepsi, 7UP)."
+        badge: "Choose Flavor",
+        description: "Chilled aerated canned beverages — choose from Pepsi, Black Pepsi, 7UP, Mirinda, Sprite, or Coca-Cola."
       },
       {
         id: "bv-4",

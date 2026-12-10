@@ -175,9 +175,9 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
 
               <Link href="/" className="cx-brand group" aria-label="Café 7 Home">
                 <img
-                  src="/images/cafe7-logo-main.webp"
+                  src="/images/cafe7-logo.webp"
                   alt="Café 7 Crest"
-                  className="h-9 sm:h-10 w-auto object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
+                  className="h-9 sm:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
                 />
                 <div className="flex flex-col">
                   <span className="cx-wordmark">CAFÉ 7</span>
@@ -412,11 +412,21 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
           <div className="max-w-[1400px] mx-auto">
             <div className="grid grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr] gap-8 sm:gap-10 pb-10 sm:pb-14 border-b border-[#CFAD7C]/50">
               <div className="col-span-2 lg:col-span-1">
-                <img
-                  src="/images/cafe7-logo-main.webp"
-                  alt="Café 7"
-                  className="cx-footer-logo mb-4 sm:mb-5"
-                />
+                <div className="flex items-center gap-3 mb-4 sm:mb-5">
+                  <img
+                    src="/images/cafe7-logo.webp"
+                    alt="Café 7"
+                    className="cx-footer-logo"
+                  />
+                  <div>
+                    <span className="font-serif text-xl font-extrabold tracking-[0.12em] text-[#9A5C08] block leading-none">
+                      CAFÉ 7
+                    </span>
+                    <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#725738] mt-1 block">
+                      Burgers • Fries • Coffee
+                    </span>
+                  </div>
+                </div>
                 <div className="font-serif text-base sm:text-[1.15rem] text-[#9A5C08] font-bold leading-[1.55] mb-3">
                   &ldquo;Freshly Crafted. Served with Care.&rdquo;
                 </div>
@@ -545,8 +555,17 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
                     +91 72006 99989
                   </a>
                 </div>
-                <div className="inline-block bg-[#F3E7D2] text-[#9A5C08] px-4 py-2 rounded-full text-xs font-bold border border-[#CFAD7C] mt-1">
-                  {storeHours.daysLabel}: {storeHours.regularHours}
+                <div className="flex flex-col gap-1.5 mt-1">
+                  {storeHours.weekendDaysLabel && storeHours.weekendHours && (
+                    <div className="inline-block bg-[#F3E7D2] text-[#9A5C08] px-3.5 py-1.5 rounded-xl text-xs font-bold border border-[#CFAD7C]">
+                      <span className="text-[#2A1D0D]">{storeHours.weekendDaysLabel}:</span>{" "}
+                      {storeHours.weekendHours}
+                    </div>
+                  )}
+                  <div className="inline-block bg-[#F3E7D2] text-[#9A5C08] px-3.5 py-1.5 rounded-xl text-xs font-bold border border-[#CFAD7C]">
+                    <span className="text-[#2A1D0D]">{storeHours.daysLabel}:</span>{" "}
+                    {storeHours.regularHours}
+                  </div>
                 </div>
                 {storeHours.specialNotice && (
                   <p className="text-[11px] text-[#15803D] font-semibold mt-2">

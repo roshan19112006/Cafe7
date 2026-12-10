@@ -3,7 +3,7 @@
 import React, { useState, useMemo, useEffect, useRef, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Image from "next/image";
-import { MenuItem } from "@/data/menu";
+import { MenuItem, requiresSoftDrinkChoice } from "@/data/menu";
 import { useCart } from "@/context/CartContext";
 import ProductDetailModal from "@/components/ProductDetailModal";
 import { motion, AnimatePresence } from "framer-motion";
@@ -88,10 +88,17 @@ function MenuCatalogueContent() {
 
   const dropdownRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const prevParamCatRef = useRef<string>(initialCat);
 
   useEffect(() => {
     const paramCat = searchParams.get("category") || "all";
     setActiveTab(paramCat);
+    if (prevParamCatRef.current !== "all" && paramCat === "all") {
+      setSearchQuery("");
+      setDietaryFilter("all");
+      setBestsellerOnly(false);
+    }
+    prevParamCatRef.current = paramCat;
   }, [searchParams]);
 
   useEffect(() => {
@@ -234,9 +241,14 @@ function MenuCatalogueContent() {
     setActiveTab(catId);
     setIsCatDropdownOpen(false);
     const nextUrl = catId === "all" ? "/menu" : `/menu?category=${encodeURIComponent(catId)}`;
-    router.replace(nextUrl, { scroll: false });
     if (typeof window !== "undefined") {
+      const currentUrl = window.location.pathname + window.location.search;
+      if (currentUrl !== nextUrl) {
+        router.push(nextUrl, { scroll: false });
+      }
       window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      router.push(nextUrl, { scroll: false });
     }
   };
 
@@ -653,11 +665,31 @@ function MenuCatalogueContent() {
                             {qty === 0 ? (
                               <button
                                 type="button"
-                                onClick={() => addToCart(item)}
-                                aria-label={`Add ${item.name} to order`}
-                                className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-[#9A5C08] hover:bg-[#7D4A06] text-white flex items-center justify-center shadow-xs transition cursor-pointer"
+                                onClick={() =>
+                                  requiresSoftDrinkChoice(item)
+                                    ? setSelectedPreviewItem(item)
+                                    : addToCart(item)
+                                }
+                                aria-label={
+                                  requiresSoftDrinkChoice(item)
+                                    ? `Choose soft drink for ${item.name}`
+                                    : `Add ${item.name} to order`
+                                }
+                                title={
+                                  requiresSoftDrinkChoice(item)
+                                    ? "Choose Soft Drink Flavor"
+                                    : "Add to Bag"
+                                }
+                                className={
+                                  requiresSoftDrinkChoice(item)
+                                    ? "px-3 h-8 sm:h-9 rounded-lg sm:rounded-xl bg-[#9A5C08] hover:bg-[#7D4A06] text-white text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1 shadow-xs transition cursor-pointer"
+                                    : "w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-[#9A5C08] hover:bg-[#7D4A06] text-white flex items-center justify-center shadow-xs transition cursor-pointer"
+                                }
                               >
-                                <Plus className="w-4 h-4" strokeWidth={2.6} />
+                                <Plus className="w-3.5 h-3.5" strokeWidth={2.6} />
+                                {requiresSoftDrinkChoice(item) && (
+                                  <span className="hidden sm:inline">Choose</span>
+                                )}
                               </button>
                             ) : (
                               <div className="inline-flex items-center gap-1.5 sm:gap-2 h-8 sm:h-9 px-2 sm:px-2.5 rounded-lg sm:rounded-xl bg-[#9A5C08] text-white border border-[#9A5C08] shadow-xs">
@@ -674,7 +706,11 @@ function MenuCatalogueContent() {
                                 </span>
                                 <button
                                   type="button"
-                                  onClick={() => addToCart(item)}
+                                  onClick={() =>
+                                    requiresSoftDrinkChoice(item)
+                                      ? setSelectedPreviewItem(item)
+                                      : addToCart(item)
+                                  }
                                   aria-label={`Increase quantity of ${item.name}`}
                                   className="hover:text-white cursor-pointer"
                                 >
